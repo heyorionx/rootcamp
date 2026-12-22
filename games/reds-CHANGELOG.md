@@ -4,6 +4,14 @@ Newest first. Version shows at the bottom of the screen in dev mode (`?dev`) and
 
 Reading this file: everything from v2.0 down to "Before 2.0, in order" was rebuilt on 2026-12-21 from the project notes, handoff docs and the past work sessions, because the 0.3.x entries stopped at 0.3.16 while the game kept changing in many separate files. Dates are the day each change was made. Layout checks were done in headless Chrome and the Safari (WebKit) engine at 440x736, the Safari size with the toolbar showing.
 
+## v2.3 (2026-12-22)
+
+Version bumped from 2.2 to 2.3 (`RWH_VERSION`, `version.json`). Tested in headless Chrome and the Safari (WebKit) engine at 440x736 unless it says otherwise. Boss levels not touched.
+
+**Run cycle and forest scroll**
+- **Every normal list now starts with Red and the wolf running and the forest scrolling.** The five 3-step lists (the basic scanning steps, building a Trojan, the malware removal steps, DoS preparation, certificate attacks) were put in a "short list" mode that hid the forest scroll and held the wolf in its idle pose from the first frame, so they started with Red running past a still forest and a waiting wolf. The mode is removed (the two CSS rules that used the `rc3` track class). Grandma still comes into view when 2 steps are left, and the run, the scroll and the wolf slow down and stop together then, as before. On 3-step lists that happens after the first correct tap.
+- Checked all 26 normal lists, fresh and played back to back, in Chrome and WebKit: every one starts with scroll, Red run and wolf run all going. `scan3` and `tcp4` were also played tap by tap.
+
 ## v2.2 (2026-12-21)
 
 Version bumped from 2.1 to 2.2 (`RWH_VERSION`, `version.json`). Tested in headless Chrome and the Safari (WebKit) engine at 440x736 unless it says otherwise.

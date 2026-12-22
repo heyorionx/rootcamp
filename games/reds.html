@@ -7686,7 +7686,7 @@ try{if(/^https?:/.test(location.protocol)){fetch('version.json?t='+Date.now(),{c
 if(!j||!j.version||j.version===window.RWH_VERSION)return;var d=document.createElement('div');d.className='rcupd';d.textContent='New version '+j.version+' is ready. Tap to refresh.';
 d.onclick=function(){var u=new URL(location.href);u.searchParams.set('v',j.version);location.replace(u.toString())};document.body.appendChild(d);try{var g=document.querySelector('.rchub-go');if(g&&g.offsetParent&&!sessionStorage.getItem('rc_autoref_'+j.version)){sessionStorage.setItem('rc_autoref_'+j.version,'1');d.onclick()}}catch(e){}}).catch(function(){})}}catch(e){}
 })();</script>
-<script>window.RWH_VERSION="2.2"</script>
+<script>window.RWH_VERSION="2.3"</script>
 <style id="rcverCss">#rcverH{position:absolute;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;font:700 11px/16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff3cf;background:rgba(30,16,8,.62);padding:1px 8px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.35);text-shadow:0 1px 1px rgba(0,0,0,.5);letter-spacing:.02em;opacity:.92;pointer-events:none;-webkit-user-select:none;user-select:none}#rcver{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));left:auto;top:auto;z-index:2147483000;font:700 11px/16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff3cf;background:rgba(30,16,8,.62);padding:1px 8px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.35);text-shadow:0 1px 1px rgba(0,0,0,.5);letter-spacing:.02em;opacity:.92;pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-transform:translateZ(0);transform:translateZ(0)}</style>
 <script>(function(){function m(){if(!document.body)return;var d=document.getElementById('rcver');if(!d){d=document.createElement('div');d.id='rcver';d.setAttribute('aria-hidden','true');d.textContent='v'+window.RWH_VERSION}if(d.parentNode!==document.body||document.body.lastElementChild!==d)document.body.appendChild(d)}
 function go(){m();try{new MutationObserver(function(){var d=document.getElementById('rcver');if(!d||d.parentNode!==document.body)m()}).observe(document.body,{childList:true})}catch(e){}}
@@ -10052,7 +10052,6 @@ html body .ordtrack.stage:not(.snap):not(.fall):not(.down):not(.getup):not(.stum
 html body .ordtrack.stage:not(.drg) .ordrun,html body .ordtrack.stage:not(.drg) .ordthief,html body .ordtrack.stage:not(.drg) .ordflag{translate:0 calc(var(--llift,0) * -1px)}
 html body .ordtrack.stage:not(.won):not(.finishing):not(.tk78):not(.drg) .ordflag{right:calc(-1 * (var(--cw) + var(--gmw)) + var(--lf2, 0) * (var(--cw) + var(--gmw) + 6px))}
 html body .ordtrack.stage.down:not(.snap):not(.lost):not(.drg) .wsp{--bh:var(--wh);--img:var(--st-w_snap);--n:var(--n-w_snap);--ar:var(--ar-wolff);--hs:var(--hs-wolf);--sxr:var(--sxr-wolf);--anim:rcsheet-w_snap .01s steps(var(--n),jump-none) forwards !important}
-html body .ordtrack.stage.rc3 .rcscr{display:none !important}
 @keyframes rcscroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-1px * var(--lpn,726)),0,0)}}
 @media (prefers-reduced-motion:reduce){.ordtrack.stage .rcscr{animation:none !important}}
 </style>
@@ -10113,7 +10112,7 @@ html body .potask button img:not(#z):not(#z):not(#z):not(#z){width:auto !importa
 <style id="rcwolfidle">/* Wolf waits (tail wag, ready to pounce) once the run has stopped at Grandma's door, instead of freezing mid-stride. */
 @keyframes rcsheet-g_idle{from{background-position-x:0%}to{background-position-x:100%}}
 @keyframes rcsheet-w_idle{from{background-position-x:0%}to{background-position-x:100%}}
-html body .ordtrack.stage:is(.finishing,.rc3,.down,.lend:not(.tk78)):not(.won):not(.lost):not(.snap):not(.drg) .wsp:not(#z):not(#z){--bh:var(--wh);--img:var(--st-w_idle);--n:var(--n-w_idle);--ar:var(--ar-wolff);--hs:var(--hs-wolf);--sxr:var(--sxr-wolf);--anim:rcsheet-w_idle 1s steps(var(--n),jump-none) infinite !important}
+html body .ordtrack.stage:is(.finishing,.down,.lend:not(.tk78)):not(.won):not(.lost):not(.snap):not(.drg) .wsp:not(#z):not(#z){--bh:var(--wh);--img:var(--st-w_idle);--n:var(--n-w_idle);--ar:var(--ar-wolff);--hs:var(--hs-wolf);--sxr:var(--sxr-wolf);--anim:rcsheet-w_idle 1s steps(var(--n),jump-none) infinite !important}
 </style>
 <style id="rcredidle">/* Red waits, glancing back at the wolf, while the forest is still and Grandma is coming in (no running on the spot). */
 html body .ordtrack.stage.lend:not(.finishing):not(.tk78):not(.won):not(.lost):not(.snap):not(.down):not(.fall):not(.stumble):not(.getup):not(.drg) .gsp:not(#z):not(#z){--bh:var(--gh);--img:var(--st-g_idle);--n:var(--n-g_idle);--ar:var(--ar-redf);--hs:var(--hs-red);--sxr:var(--sxr-red);--anim:rcsheet-g_idle 1.7s steps(var(--n),jump-none) infinite !important}
