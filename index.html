@@ -30175,7 +30175,8 @@ function rcGearBtn() {
       rcnNotesRow(),
       rcyRow(),
       rcsRow("cliplist", "amber", "Homework upload", "Manage homework materials", function () { renderHwKind("homework"); }),
-      rcsRow("flaskc", "mint", "Lab upload", "Manage lab materials", function () { renderHwKind("lab"); })]);
+      rcsRow("flaskc", "mint", "Lab upload", "Manage lab materials", function () { renderHwKind("lab"); }),
+      (window.__rcLabs ? rcsRow("key", "rose", "Lock lab simulations", "Unlocked on this device. Tap to lock again.", function () { try { sessionStorage.removeItem("rc_labparts"); } catch (e) {} location.reload(); }) : null)]);
     var data = rcsSection("data", "Data & storage", [rcsRow("dbase", "lav", "Backups & resets", "Save, restore, or clear your progress", function () { navGo("data"); })]);
     var ver = h("button", { type: "button", class: "v3row rcs-neutral rcs-ver", onclick: devTap },
       h("span", { class: "v3ric", "aria-hidden": "true" }, v3svg("info", "v3i")), h("span", { class: "v3rt" }, h("b", { text: "Version" }), h("small", { text: "Rootcamp v" + (window.RC_VERSION || "") })));
