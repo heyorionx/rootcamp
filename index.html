@@ -30153,7 +30153,7 @@ function rcGearBtn() {
   }
 
   function renderWhatsNew() {
-    var wrap = v3subpage("whatsnew", "you", "What's new", "Settings", renderSettings, "Version 0.7.66 - the short version.");
+    var wrap = v3subpage("whatsnew", "you", "What's new", "Settings", renderSettings, "Version 0.7.67 - the short version.");
     wrap.classList.add("rcs");
     var items = [
       ["key", "mint", "Lab simulations unlock", "Open them with a password or Sign in with Google."],
@@ -30171,6 +30171,25 @@ function rcGearBtn() {
     wrap.appendChild(h("p", { class: "v3note", style: "text-align:left;margin:14px 0 0", text: "Also: clearer wording for payloads vs. malicious code, and fairer, shorter questions." }));
     v3finish(wrap, "you");
   }
+
+  /* one-time "Updated to vX" note after the site refreshes onto a new version */
+  (function () {
+    function run() {
+      try {
+        var v = window.RC_VERSION; if (!v) return;
+        var s = null; try { s = localStorage.getItem("rc_seen_ver"); } catch (e) { return; }
+        if (s === v) return;
+        try { localStorage.setItem("rc_seen_ver", v); } catch (e) { return; }
+        var d = document.createElement("div"); d.className = "rcdone"; d.setAttribute("role", "status");
+        d.style.cssText = "position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:100000;max-width:92vw;background:#10261f;color:#e8fff3;font:700 14px system-ui;padding:10px 16px;border-radius:22px;border:2px solid #5ad19a;box-shadow:0 4px 14px rgba(0,0,0,.4);cursor:pointer;text-align:center";
+        d.textContent = "Updated to v" + v + " - tap to see what's new";
+        var gone = false; function close() { if (gone) return; gone = true; d.remove(); }
+        d.onclick = function () { close(); try { renderWhatsNew(); window.scrollTo(0, 0); } catch (e) {} };
+        document.body.appendChild(d); setTimeout(close, 12000);
+      } catch (e) {}
+    }
+    if (document.readyState === "complete") setTimeout(run, 800); else window.addEventListener("load", function () { setTimeout(run, 800); });
+  })();
 
   function renderAppearance() {
     var wrap = v3subpage("appearance", "you", "Appearance", "Settings", renderSettings);
@@ -42223,7 +42242,7 @@ html body .rcl .rcl-foot.rcl-sticky{position:sticky;bottom:calc(var(--rc-nav,0px
 @media (min-width:900px){html body .rcl .rcl-foot.rcl-sticky{padding:12px 0}html body .rcl .rcl-foot .rcl-next{min-height:68px;font-size:18px}html body .rcl .rcl-foot .rcl-back{min-height:68px;min-width:180px;font-size:17px}}
 @media (prefers-reduced-motion:reduce){.rcl-prog i{transition:none}}
 </style>
-<style id="rcupdCss">.rcupd{position:fixed;left:50%;bottom:96px;translate:-50% 0;z-index:100000;background:#10261f;color:#e8fff3;font:700 14px system-ui;padding:10px 16px;border-radius:22px;border:2px solid #5ad19a;box-shadow:0 4px 14px rgba(0,0,0,.4);cursor:pointer}</style><script>window.RC_VERSION="0.7.66"</script><style id="rcVerCss">#rcVer{position:fixed;top:0;right:2px;z-index:99990;font:700 10px/12px system-ui;color:#fff;background:rgba(16,38,31,.72);padding:0 6px;border-radius:0 0 8px 8px;pointer-events:none}</style><div id="rcVer">v0.7.60</div><script id="rcUpdJs">(function(){try{if(!/^https?:/.test(location.protocol))return;var base=null;
+<style id="rcupdCss">.rcupd{position:fixed;left:50%;bottom:96px;translate:-50% 0;z-index:100000;background:#10261f;color:#e8fff3;font:700 14px system-ui;padding:10px 16px;border-radius:22px;border:2px solid #5ad19a;box-shadow:0 4px 14px rgba(0,0,0,.4);cursor:pointer}</style><script>window.RC_VERSION="0.7.67"</script><style id="rcVerCss">#rcVer{position:fixed;top:0;right:2px;z-index:99990;font:700 10px/12px system-ui;color:#fff;background:rgba(16,38,31,.72);padding:0 6px;border-radius:0 0 8px 8px;pointer-events:none}</style><div id="rcVer">v0.7.60</div><script id="rcUpdJs">(function(){try{if(!/^https?:/.test(location.protocol))return;var base=null;
 function show(label,go){if(document.querySelector(".rcupd"))return;var d=document.createElement("div");d.className="rcupd";d.textContent=label+" Tap to refresh.";d.onclick=go;document.body.appendChild(d)}
 function sig(r){return (r.headers.get("etag")||"")+"|"+(r.headers.get("last-modified")||"")+"|"+(r.headers.get("content-length")||"")}
 function selfChk(){return fetch(location.pathname+location.search,{cache:"no-store"}).then(function(r){if(!r.ok)return;var g=sig(r);if(g==="||")return;if(base===null){base=g;return}if(g!==base)show("New version is ready.",function(){var u=new URL(location.href);u.searchParams.set("r",Date.now());location.replace(u.toString())})}).catch(function(){})}
