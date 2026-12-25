@@ -25,7 +25,7 @@
     box.className = "rclab-panel";
     box.style.cssText = "margin:14px 0;padding:16px;border:1px solid rgba(128,128,128,.35);border-radius:14px;max-width:520px";
     var p = d.createElement("p");
-    p.textContent = "\uD83D\uDD12 Lab simulations are locked. Enter the password to open them.";
+    p.textContent = "\uD83D\uDD12 Lab simulations are locked and need approval to open. If you have the password, enter it below. If not, ask Gina for access.";
     p.style.cssText = "margin:0 0 10px";
     var inp = d.createElement("input");
     inp.type = "password"; inp.autocomplete = "off"; inp.setAttribute("aria-label", "Lab simulations password"); inp.placeholder = "Password";
@@ -35,12 +35,10 @@
     btn.style.cssText = "padding:12px 20px;font-size:16px;border-radius:10px;cursor:pointer";
     var msg = d.createElement("p");
     msg.setAttribute("role", "status"); msg.style.cssText = "margin:10px 0 0;min-height:1.2em";
-    function go() {
-      var pw = norm(inp.value);
-      if (!pw) { msg.textContent = "Type the password first."; return; }
-      if (!window.crypto || !crypto.subtle) { msg.textContent = "Unlocking needs the secure (https) website."; return; }
+    function unlock(pw, fromGoogle) {
+      if (!window.crypto || !crypto.subtle) { msg.textContent = "Unlocking needs the secure (https) website."; return Promise.resolve(); }
       btn.disabled = true; msg.textContent = "Unlocking\u2026";
-      fetch("labsims.bin", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("file"); return r.arrayBuffer(); }).then(function (buf) {
+      return fetch("labsims.bin", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("file"); return r.arrayBuffer(); }).then(function (buf) {
         var b = new Uint8Array(buf);
         if (String.fromCharCode.apply(null, b.subarray(0, 5)) !== "RCLS1") throw new Error("file");
         var iter = new DataView(buf).getUint32(5), salt = b.slice(9, 25), iv = b.slice(25, 37), ct = b.slice(37);
@@ -52,9 +50,47 @@
         location.reload();
       }).catch(function (e) {
         btn.disabled = false;
-        msg.textContent = (e && e.message === "file") ? "The lab file could not be loaded here." : (e && e.name === "OperationError") ? "Wrong password." : "Could not unlock. Check the password and try again.";
+        msg.textContent = (e && e.message === "file") ? "The lab file could not be loaded here." : (e && e.name === "OperationError") ? (fromGoogle ? "Signed in, but the unlock key on the server is out of date. Ask Gina." : "Wrong password.") : "Could not unlock. Check the password and try again.";
       });
     }
+    function go() {
+      var pw = norm(inp.value);
+      if (!pw) { msg.textContent = "Type the password first."; return; }
+      unlock(pw, false);
+    }
+    // Optional Google sign-in. Used only if labsims-google.json (clientId + url) is deployed next to index.html.
+    function addGoogle(cfg) {
+      var gbox = d.createElement("div");
+      gbox.style.cssText = "margin:16px 0 0;padding:14px 0 0;border-top:1px solid rgba(128,128,128,.3)";
+      var gp = d.createElement("p"); gp.textContent = "Or sign in with Google"; gp.style.cssText = "margin:0 0 10px";
+      var gb = d.createElement("div"); gb.style.cssText = "min-height:44px";
+      gbox.appendChild(gp); gbox.appendChild(gb);
+      box.insertBefore(gbox, msg);
+      function onCred(resp) {
+        if (!resp || !resp.credential) { msg.textContent = "Google sign-in did not finish."; return; }
+        msg.textContent = "Checking your Google account\u2026";
+        fetch(cfg.url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ token: resp.credential }) })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (!j || !j.ok || !j.key) { msg.textContent = (j && j.error === "not allowed") ? "This Google account is not on the list." : "Google sign-in was not accepted."; return; }
+            unlock(norm(j.key), true);
+          })
+          .catch(function () { msg.textContent = "Could not reach the sign-in service. Try again or use the password."; });
+      }
+      var sc = d.createElement("script");
+      sc.src = "https://accounts.google.com/gsi/client"; sc.async = true;
+      sc.onload = function () {
+        try {
+          google.accounts.id.initialize({ client_id: cfg.clientId, callback: onCred, auto_select: false });
+          google.accounts.id.renderButton(gb, { theme: "outline", size: "large", text: "signin_with", width: 260 });
+        } catch (e) { gbox.parentNode && gbox.parentNode.removeChild(gbox); }
+      };
+      sc.onerror = function () { gbox.parentNode && gbox.parentNode.removeChild(gbox); };
+      d.head.appendChild(sc);
+    }
+    fetch("labsims-google.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (cfg) {
+      if (cfg && typeof cfg.clientId === "string" && typeof cfg.url === "string" && /^https:\/\/script\.google\.com\//.test(cfg.url)) addGoogle(cfg);
+    }).catch(function () {});
     btn.onclick = go;
     inp.onkeydown = function (e) { if (e.key === "Enter") go(); };
     box.appendChild(p); box.appendChild(inp); box.appendChild(btn); box.appendChild(msg);
