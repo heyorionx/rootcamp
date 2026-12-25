@@ -1051,11 +1051,11 @@ body { padding-bottom: 76px; }
 .tapacts { margin: 10px 0 4px; display: flex; gap: 8px; flex-wrap: wrap; }
 
 /* question-source buttons: readable, one color each */
-.src-notes { --cc:#1d4ed8; } .src-book { --cc:#c2410c; } .src-testout { --cc:#be185d; }
+.src-notes { --cc:#1d4ed8; } .src-book { --cc:#c2410c; } .src-pq { --cc:#be185d; }
 .srcbtn b { color: var(--cc); }
 .srcbtn small { color: var(--ink); opacity: .85; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .src-notes { --cc:#93c5fd; } :root:not([data-theme="light"]) .src-book { --cc:#fdba74; } :root:not([data-theme="light"]) .src-testout { --cc:#f9a8d4; } }
-:root[data-theme="dark"] .src-notes { --cc:#93c5fd; } :root[data-theme="dark"] .src-book { --cc:#fdba74; } :root[data-theme="dark"] .src-testout { --cc:#f9a8d4; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .src-notes { --cc:#93c5fd; } :root:not([data-theme="light"]) .src-book { --cc:#fdba74; } :root:not([data-theme="light"]) .src-pq { --cc:#f9a8d4; } }
+:root[data-theme="dark"] .src-notes { --cc:#93c5fd; } :root[data-theme="dark"] .src-book { --cc:#fdba74; } :root[data-theme="dark"] .src-pq { --cc:#f9a8d4; }
 .srcbtn.on { border-color: var(--cc); }
 .tapchip.role-tool, .cb-tok.role-tool { background: #2563eb; color: #fff; border-color: #fff; opacity: 1; font-weight: 700; }
 .tapchip.role-area, .cb-tok.role-area { background: #facc15; color: #2b2100; border-color: #2b2100; opacity: 1; font-weight: 700; }
@@ -1622,7 +1622,7 @@ details.q2opts > summary, details.mlwrap > summary { cursor: pointer; color: var
 .allhead { margin: 18px 0 6px; font-size: 15px; color: var(--muted); border-bottom: 1px solid var(--line, rgba(255,255,255,.12)); padding-bottom: 4px; }
 .allcard { margin-bottom: 10px; }
 
-/* TestOut simulation labs */
+/* Online simulation labs */
 .simpick{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border:1px solid var(--line);border-left:5px solid var(--pc,#b0783a);border-radius:10px;background:var(--panel)}
 .simpick b{display:block}.simpick small{color:var(--muted)}
 .simhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
@@ -1702,7 +1702,7 @@ details.q2opts > summary, details.mlwrap > summary { cursor: pointer; color: var
 .simcard.on{border-color:#0b6b3a;background:#e3f4ea;font-weight:700}
 .simcard:disabled{opacity:.5;cursor:default}
 
-/* ===== Ch 7 TestOut sims: more realistic visuals (desktop, taskbar, window chrome, context menu, Chrome) ===== */
+/* ===== Ch 7 online sims: more realistic visuals (desktop, taskbar, window chrome, context menu, Chrome) ===== */
 .sim7.simbox{background:linear-gradient(135deg,#0f4c81 0%,#1b78b8 45%,#59b3e6 100%);border-color:#0a3558;padding:8px}
 .sim7.simbox>div:last-child{display:flex;flex-direction:column;min-height:300px}
 .sim7 .simwin{box-shadow:0 6px 18px rgba(0,0,0,.35);border-radius:6px 6px 3px 3px;border:1px solid #3b4a5f;background:#f7f8fa}
@@ -4414,7 +4414,7 @@ var HG_SECS = [
     ["🏠", "Start here", ["Rootcamp is a free study site for NWIT 246 (and a place to plan your semester). Everything you do is saved only in this browser.", "Bottom bar on a phone, top bar on a computer: Home, Semester, To-do, Learn, Practice, Pets, Data.", "Press H any time to open this guide. Press Esc or tap ✕ to close it."]],
     ["🧭", "Semester", ["Set up: pick the semester, your campus type (hybrid is the default, or in person only, or online only: live at a set time or on your own schedule). The campus name is optional.", "Schedule: your syllabus dates. Calendar: the month view. Class times: build your own class list (type it or paste it), pick any color and an emoji for each class, see free time for breaks and commute (bus or drive), and use Print / Save as PDF.", "Grades: type scores, or use the picture reader on a screenshot (if your browser can't read it, paste the text instead). Absences: choose a reason and a draft email appears. “Unexcused: personal (not listed)” is the last choice because colleges limit unexcused absences, so a real reason (even an emergency or a schedule conflict) is better. Check your syllabus for the exact limit.", "Email drafter: absences, DSS letter, grade questions, “share something cool about the class”, and a supplies question (book or a tech item like a wireless adapter)."]],
     ["✅", "To-do", ["“Add my own task” is at the top. Give each task a priority (Urgent, High, Medium, Low). The color is the priority and the small label is the task type, so they never get mixed up.", "School logistics: Slingshot opt-out and student ID are one-time tasks. Once you mark them done they stay done for every later semester (you can bring them back). Parking only shows if you tell Rootcamp you drive.", "Waiver students: no payment reminders. You get a yearly FAFSA and waiver-form reminder instead (fall waiver forms are due before Aug 1; other terms show a guess, not a known date). Pick credit or non-credit. Remember: at least 10 paying students must enroll for a waiver to apply.", "DSS letter: default reminder is the start of the previous semester's final exam week. Set your own date if you forgot. If class starts within a month you get a warning, because DSS wants about 3 weeks notice. Email professors 1 to 2 weeks before class, and ask if they want a meeting."]],
-    ["📖", "Learn", ["Study the chapters, Traps, Commands, In-class labs and TestOut sims. Nothing in Learn mode is scored.", "TestOut sims: “Walk me through” shows a step guide. Tap ☰ for every step, ▾ to shrink it, ✕ to hide it (a button brings it back).", "Warm-up: quick quizzes. “Same as last time” can be hidden with its ✕."]],
+    ["📖", "Learn", ["Study the chapters, Traps, Commands, In-class labs and online sims. Nothing in Learn mode is scored.", "Online sims: “Walk me through” shows a step guide. Tap ☰ for every step, ▾ to shrink it, ✕ to hide it (a button brings it back).", "Warm-up: quick quizzes. “Same as last time” can be hidden with its ✕."]],
     ["🎯", "Practice", ["Pick how it counts, then start. Matching questions now fit on screen: tap a term, then tap its match.", "Homework and lab questions only join a test if you turn them on in Builder options (My homework & labs). You can delete your uploads there too."]],
     ["🐾", "Pets, Data and Breaks", ["Pets and badges grow as you practice and as class days pass.", "Data: back up first, then reset. Every reset asks 3 times.", "Breaks (☕): turn on to get a break reminder. The ⚙ next to it sets how often."]]
   ];
@@ -4428,7 +4428,7 @@ var TOUR = [
     { t: "Write an email", nav: "semester", tab: /Email/i, find: function () { return document.querySelector(".hb-topicpick") || document.querySelector(".hb-mgroups") || tqText(".hb-tab, .hb-tabs button", /Email/i); }, say: "Pick a topic. They are grouped: class and professor, or other offices like advising.", why: "Rootcamp writes a polite draft you can copy into your school email." },
     { t: "Practice and mock exam", nav: "practice", find: function () { return tqText("button", /Start Quiz 2/i) || document.querySelector("button.primary"); }, say: "Pick how it counts, then start. You can include lab and homework-style questions.", why: "Matching questions fit on screen on a computer." },
     { t: "Lab and homework practice", nav: "learn", sub: ".t-labs", find: function () { return document.querySelector(".varcard"); }, say: "Make new practice questions with different hosts, ports, names and numbers. Add your own homework or lab notes here too.", why: "Labs and homework can show up on tests with different details." },
-    { t: "Step-by-step sim guide", nav: "learn", sub: ".t-sims", find: function () { return document.querySelector(".simhlrow") || document.querySelector(".t-sims"); }, say: "Choose “Walk me through” (and keep highlights on) to be shown the next click in every TestOut sim.", why: "Turn Cues off any time to find each click yourself." },
+    { t: "Step-by-step sim guide", nav: "learn", sub: ".t-sims", find: function () { return document.querySelector(".simhlrow") || document.querySelector(".t-sims"); }, say: "Choose “Walk me through” (and keep highlights on) to be shown the next click in every online sim.", why: "Turn Cues off any time to find each click yourself." },
     { t: "Break reminders", nav: "home", find: function () { return document.querySelector(".navtheme .bkbtn, .appbar .bkbtn, .bkbtn"); }, say: "Turn Breaks on to get a reminder to rest. The ⚙ next to it sets how often.", why: "Short breaks help you focus." }
   ];
 var TS = { i: -1 };

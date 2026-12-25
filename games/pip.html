@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0e1418"><title>Pip at the Gate · Rootcamp</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0e1418"><title>Pip at the Gate · Rootcamp</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b8421f'/%3E%3Cellipse cx='16' cy='21' rx='7' ry='5.5' fill='%23fff'/%3E%3Ccircle cx='8' cy='14' r='2.8' fill='%23fff'/%3E%3Ccircle cx='13' cy='9.5' r='3' fill='%23fff'/%3E%3Ccircle cx='19' cy='9.5' r='3' fill='%23fff'/%3E%3Ccircle cx='24' cy='14' r='2.8' fill='%23fff'/%3E%3C/svg%3E">
 <meta name="claude:search" content="Pip at the Gate is a phone-friendly puzzle game for learning the UFW firewall commands. You play a gatekeeper's apprentice: read each visitor's problem, build the matching command by tapping words in order (or typing it), and watch the village gates open and close. Pastel storybook look with a fox, raccoon and bunny. Similar to a command-line flashcard or word-builder game.">
 <style>
 /* =========================================================
@@ -586,7 +586,7 @@ const CMDS=[
  stories:['Skip the door numbers. Allow OpenSSH by its badge name.','Let OpenSSH in by app name.'],dec:['deny','app','info','22'],bad:'sudo ufw deny OpenSSH',res:'The OpenSSH badge is accepted.'},
 {id:'c25',st:9,bg:'guard',cmd:'sudo ufw reload',head:'Reload UFW',mean:'Reload UFW',says:'Reloads UFW.',
  stories:['You edited the clipboard. Make the bouncer reload.','Reload UFW so the bouncer refreshes.'],dec:['reset','enable','disable'],bad:'sudo ufw reset',res:'The bouncer re-reads the clipboard.'},
-{id:'c26',st:9,bg:'guard',cmd:'sudo ufw reset',head:'Reset All Rules',mean:'Clears all existing rules',says:'Resets UFW and clears all existing rules.',
+{id:'c26',st:9,bg:'guard',cmd:'sudo ufw reset',head:'Reset All Rules',mean:'Clears all existing rules',says:'Clears all existing rules and turns UFW off.',
  stories:['The clipboard is a mess. Wipe every rule: reset UFW.','Start from scratch: clear all existing rules.'],dec:['reload','disable','delete'],bad:'sudo ufw reload',res:'The clipboard is wiped clean.'},
 {id:'c27',st:11,bg:'tester',cmd:'sudo ufw logging on',head:'Enable Logging',mean:'Enable Logging',says:'Turns UFW logging on.',
  stories:['The bouncer should keep a logbook. Turn logging on.','Start recording: enable UFW logging.'],dec:['off','enable','status'],bad:'sudo ufw logging off',res:'The bouncer opens a logbook.'},
@@ -627,14 +627,13 @@ const KEY='rootcamp-gatehouse-quests-clay';
 let save={m:{},seen:{},stars:{},mode:'tap',best:0};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')save=Object.assign(save,s)}catch{}
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch{}};
-const rankOf=()=>{const n=CMDS.filter(c=>masteryOf(c.id)>=2).length;return n>=28?'Gatekeeper Legend':n>=20?'Head Gatekeeper':n>=12?'Bouncer':n>=5?'Apprentice':'Gate Sweeper'};
 
 const ssh={port:22,allow:true,label:'Allow SSH',cmd:'sudo ufw allow 22'};
 const http={port:80,allow:true,label:'Allow HTTP',cmd:'sudo ufw allow 80'};
 const telnet={port:23,allow:false,label:'Deny Telnet',cmd:'sudo ufw deny 23'};
-const ruleScoped={who:'Pip',port:22,allow:true,label:'Allow SSH from Pip',cmd:'sudo ufw allow from 192.168.1.60 to any port 22'};
+const ruleScoped={who:'Pip',port:22,allow:true,label:'Allow SSH from Pip',cmd:'sudo ufw allow from '+IP+' to any port 22'};
 const broad={allow:true,label:'Allow all traffic from Bunny'};
-const blockBunny={who:'Bunny',port:80,allow:false,label:'Deny HTTP from Bunny'};
+const blockBunny={who:'Bunny',port:80,allow:false,label:'Deny HTTP from Bunny',cmd:'sudo ufw deny from 192.168.1.70 to any port 80'};
 const allowBunny={...broad,who:'Bunny',cmd:'sudo ufw allow from 192.168.1.70'};
 const visits={
  ssh:{who:'Pip',port:22,name:'Pip at SSH'},
@@ -1049,7 +1048,7 @@ function goToGameLibrary(){
  const requested=new URLSearchParams(location.search).get('from');
  const filename=requested&&/^[\w.-]+\.html$/i.test(requested)?requested:'index.html';
  const inGames=/\/games\/[^/]+$/i.test(location.pathname);
- const root=inGames?new URL('../',location.href):new URL('file:///C:/Users/Gina/iCloudDrive/246/3%20Rootcamp/');
+ const root=inGames?new URL('../',location.href):new URL('./',location.href);
  location.href=new URL(filename+'#games',root).href;
 }
 
@@ -1069,7 +1068,7 @@ Object.keys(ART).forEach(k=>{if(/^(b_|p_|plaque|crest)/.test(k)&&typeof ART[k]==
    Later re-renders (a hint, an accordion, a message) never replay an old effect. */
 let P={},FXQ={},navAt=0,actAt=0;
 let view='home',run=null,cur=null,busy=false,toastT=0,confirmReset=false,bookFrom='home';
-const dbg=location.hash==='#debug';if(dbg)window.__gk=()=>({view,run,cur,save,mission,P});
+
 const now=()=>performance.now();
 function go(v){view=v;FXQ.enter=true;FXQ.top=true;navAt=now();render()}
 function toast(t){clearTimeout(toastT);let e=$('.toast');if(e)e.remove();e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.innerHTML=ic('flame')+'<span></span>';e.lastChild.textContent=t;document.body.appendChild(e);toastT=setTimeout(()=>e.remove(),1900)}
