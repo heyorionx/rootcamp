@@ -19692,6 +19692,16 @@ window.LABGUIDE = [
     if (!have.length) return "Upload your chapter slide PDFs (pick all 15 at once). PowerPoint files must be saved as PDF first so Rootcamp can search them";
     return have.length + " of 15 chapters saved on this device" + (have.length < 15 ? " · tap to add more" : "");
   }
+  /* Dec 25: a clear pop-up confirmation after a slide upload (the row text alone was easy to miss on a phone) */
+  function rcsToast(text, bad) {
+    try {
+      var old = document.getElementById("rcs-toast"); if (old && old.parentNode) old.parentNode.removeChild(old);
+      var d = document.createElement("div"); d.id = "rcs-toast"; d.setAttribute("role", "status"); d.setAttribute("aria-live", "polite"); d.textContent = text;
+      d.style.cssText = "position:fixed;left:50%;bottom:84px;transform:translateX(-50%);max-width:calc(100vw - 32px);z-index:99999;padding:12px 18px;border-radius:14px;font:600 15px/1.35 system-ui,sans-serif;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.35);color:#fff;background:" + (bad ? "#a3324f" : "#1f7a57") + ";";
+      document.body.appendChild(d);
+      setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, bad ? 7000 : 4500);
+    } catch (e) {}
+  }
   function rcsSlidesRow() {
     var sm = h("small", { text: rcsSummary(rcsHaveList()) }), fi = h("input", { type: "file", accept: "application/pdf,.pdf", multiple: "multiple", hidden: "hidden" });
     fi.onclick = function (e) { e.stopPropagation(); };
@@ -19701,8 +19711,11 @@ window.LABGUIDE = [
         var t = rcsSummary(r.have);
         if (r.saved.length) t = "Saved chapter" + (r.saved.length > 1 ? "s " : " ") + r.saved.sort(function (a, b) { return a - b; }).join(", ") + ". " + t;
         if (r.bad.length) t += ". Skipped: " + r.bad.join("; ") + ". Start the file name with the chapter number, like 07 Analyze Vulnerabilities.pdf";
-        sm.textContent = t; fi.value = "";
-      }).catch(function () { sm.textContent = "Could not save the slides here. Try again."; });
+        sm.textContent = (r.saved.length ? "\u2713 " : "") + t; fi.value = "";
+        var cs = r.saved.slice().sort(function (x, y) { return x - y; });
+        if (cs.length) rcsToast("\u2713 Saved chapter" + (cs.length > 1 ? "s " : " ") + cs.join(", ") + (r.bad.length ? " (" + r.bad.length + " skipped, see the row)" : ""), false);
+        else if (r.bad.length) rcsToast("Nothing saved. " + r.bad[0], true);
+      }).catch(function () { sm.textContent = "Could not save the slides here. Try again."; rcsToast("Could not save the slides. Try again.", true); fi.value = ""; });
     };
     var b = h("button", { type: "button", class: "v3row rcs-amber", onclick: function () { fi.click(); } },
       h("span", { class: "v3ric", "aria-hidden": "true" }, v3svg("study", "v3i")), h("span", { class: "v3rt" }, h("b", { text: "Class slides (PDF)" }), sm), v3svg("chev", "v3chevw"), fi);
@@ -27781,6 +27794,8 @@ window.V3TBFULL = {}; // book text removed (Step 4). v3tbFull falls back to the 
   function v3petWanted() {
     var q = document.querySelector("#app .wrap.v3q"); if (!q) return false;
     try { if (S && S.warm) return false; } catch (e) {}
+    /* Dec 25: Settings > "Show pet during tests" (off by default) */
+    try { if (!rcPref("petInTest", false)) return false; } catch (e) {}
     return true;
   }
   function v3petSync() {
@@ -30155,6 +30170,17 @@ function rcGearBtn() {
     draw(); return box;
   }
 
+  /* Settings: show the pet on quiz and mock test screens (off by default, so tests stay distraction-free) */
+  function v3petRows() {
+    var box = h("div", { class: "rcs-bk" });
+    function draw() {
+      var on = !!rcPref("petInTest", false); box.innerHTML = "";
+      var sw = h("button", { type: "button", role: "switch", class: "v3sw" + (on ? " on" : ""), "aria-checked": on ? "true" : "false", "aria-label": "Show pet during tests", onclick: function () { rcSetPref("petInTest", !rcPref("petInTest", false)); draw(); } }, h("i"));
+      box.appendChild(rcsPlain("eye", "neutral", "Show pet during tests", "Your pet appears on quiz and mock test screens. Off keeps tests distraction-free", sw));
+    }
+    draw(); return box;
+  }
+
   function renderSettings() {
     var wrap = v3subpage("settings", "you", "Settings", "You", renderYou);
     wrap.classList.add("rcs");
@@ -30167,7 +30193,8 @@ function rcGearBtn() {
       rcsRow("brain", "blue", "AI settings", "Provider and API configuration", renderAITools),
       rcsRow("shield", "mint", "PIN lock", pinSub(), pinOpen),
       (function () { var r = rcsPlain("target", "neutral", "Studying for", "Final or midterm chapters", scopeSeg, true); r.setAttribute("data-rcx", "scope"); return r; })(),
-      v3breakRows()]);
+      v3breakRows(),
+      v3petRows()]);
     var course = rcsSection("course", "Course materials", [
       v3bookSettingsRow(),
       rcsSlidesRow(),
