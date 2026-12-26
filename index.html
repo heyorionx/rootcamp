@@ -2,7 +2,18 @@
 (function () {
   var KEY = "rc_labparts";
   var parts = null;
+  var KEEP = "rc_labparts_keep", KEEPDAYS = 14;
   try { var raw = sessionStorage.getItem(KEY); if (raw && !window.__rcLabs) parts = JSON.parse(raw); } catch (e) { parts = null; try { sessionStorage.removeItem(KEY); } catch (e2) {} }
+  if (!parts && !window.__rcLabs) {
+    try {
+      var kr = localStorage.getItem(KEEP);
+      if (kr) {
+        var ko = JSON.parse(kr);
+        if (ko && ko.v && ko.t && (Date.now() - ko.t) < KEEPDAYS * 86400000) { parts = JSON.parse(ko.v); sessionStorage.setItem(KEY, ko.v); }
+        else localStorage.removeItem(KEEP);
+      }
+    } catch (e) { parts = null; try { localStorage.removeItem(KEEP); } catch (e2) {} }
+  }
   if (parts && location.protocol !== "file:") {
     try {
       window.__rcLabs = 1;
@@ -33,6 +44,10 @@
     var btn = d.createElement("button");
     btn.type = "button"; btn.className = "v3cta"; btn.textContent = "Unlock";
     btn.style.cssText = "padding:12px 20px;font-size:16px;border-radius:10px;cursor:pointer";
+    var kl = d.createElement("label");
+    kl.style.cssText = "display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:15px;cursor:pointer";
+    var kc = d.createElement("input"); kc.type = "checkbox"; kc.checked = false;
+    kl.appendChild(kc); kl.appendChild(d.createTextNode("Keep me unlocked on this device for 14 days"));
     var msg = d.createElement("p");
     msg.setAttribute("role", "status"); msg.style.cssText = "margin:10px 0 0;min-height:1.2em";
     function unlock(pw, fromGoogle) {
@@ -46,7 +61,9 @@
           return crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: iter, hash: "SHA-256" }, k, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
         }).then(function (key) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, ct); }).then(function (res) { if (mg === "RCLS1") return res; return crypto.subtle.importKey("raw", res, "AES-GCM", false, ["decrypt"]).then(function (ck) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(85, 97) }, ck, b.slice(97)); }); });
       }).then(function (plain) {
-        sessionStorage.setItem(KEY, new TextDecoder().decode(plain));
+        var txt = new TextDecoder().decode(plain);
+        sessionStorage.setItem(KEY, txt);
+        try { if (kc.checked) localStorage.setItem(KEEP, JSON.stringify({ t: Date.now(), v: txt })); else localStorage.removeItem(KEEP); } catch (e3) {}
         location.reload();
       }).catch(function (e) {
         btn.disabled = false;
@@ -93,7 +110,7 @@
     }).catch(function () {});
     btn.onclick = go;
     inp.onkeydown = function (e) { if (e.key === "Enter") go(); };
-    box.appendChild(p); box.appendChild(inp); box.appendChild(btn); box.appendChild(msg);
+    box.appendChild(p); box.appendChild(inp); box.appendChild(kl); box.appendChild(btn); box.appendChild(msg);
     return box;
   };
 })();
