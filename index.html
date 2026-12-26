@@ -40,11 +40,11 @@
       btn.disabled = true; msg.textContent = "Unlocking\u2026";
       return fetch("labsims.bin", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("file"); return r.arrayBuffer(); }).then(function (buf) {
         var b = new Uint8Array(buf);
-        if (String.fromCharCode.apply(null, b.subarray(0, 5)) !== "RCLS1") throw new Error("file");
-        var iter = new DataView(buf).getUint32(5), salt = b.slice(9, 25), iv = b.slice(25, 37), ct = b.slice(37);
+        var mg = String.fromCharCode.apply(null, b.subarray(0, 5)); if (mg !== "RCLS1" && mg !== "RCLS2") throw new Error("file");
+        var iter = new DataView(buf).getUint32(5), salt = b.slice(9, 25), iv = b.slice(25, 37), ct = mg === "RCLS1" ? b.slice(37) : b.slice(37, 85);
         return crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]).then(function (k) {
           return crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: iter, hash: "SHA-256" }, k, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
-        }).then(function (key) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, ct); });
+        }).then(function (key) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, ct); }).then(function (res) { if (mg === "RCLS1") return res; return crypto.subtle.importKey("raw", res, "AES-GCM", false, ["decrypt"]).then(function (ck) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(85, 97) }, ck, b.slice(97)); }); });
       }).then(function (plain) {
         sessionStorage.setItem(KEY, new TextDecoder().decode(plain));
         location.reload();
