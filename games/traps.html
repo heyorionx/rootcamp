@@ -108,9 +108,9 @@ select{width:100%;min-height:50px;border:3px solid var(--line);border-bottom-wid
 .end .rw2{height:170px}.end .rw2 img{height:170px;width:auto}
 .road img{height:80px}
 .bz .bt{filter:drop-shadow(0 4px 3px rgba(0,0,0,.35))}
-</style><script id="rcpot-js">/* ---- shared potion basket (same key as Red's Way Home and the Rootcamp site): 10 different rounds or cases won = 1 potion, at most 1 potion earned per rolling 24 hours, basket holds 4 ---- */
+</style><script id="rcpot-js">/* ---- shared potion basket (same key as Red's Way Home and the Rootcamp site): 5 different rounds or cases won = 1 potion, at most 1 potion earned per rolling 24 hours, basket holds 4 ---- */
 window.RCPOT=(function(){
-var KEY='nwit246_potion_v1',NEED=10,CAP=4,DAILY=1,DAY=86400000;
+var KEY='nwit246_potion_v1',NEED=5,CAP=4,DAILY=1,DAY=86400000;
 function fl(a){var n=Date.now();return(Array.isArray(a)?a:[]).filter(function(x){return typeof x==='number'&&x<=n&&n-x<DAY})}
 function load(){var o=null;try{o=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}o=o&&typeof o==='object'?o:{};return{prog:Math.max(0,Math.min(NEED-1,+o.prog||0)),have:Math.max(0,Math.min(CAP,+o.have||0)),last:o.last||'',at:+o.at||0,done:(Array.isArray(o.done)?o.done.filter(function(x){return typeof x==='string'}):[]).slice(0,60),boss:fl(o.boss).slice(-3),made:+o.made||0,earned:fl(o.earned).slice(-4)}}
 function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}

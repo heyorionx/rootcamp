@@ -815,9 +815,9 @@ html{background:radial-gradient(ellipse at 50% 0,#1d3a56,#0d1b2b 70%) #0d1b2b}bo
 .ban.miss{top:42%;left:50%;width:min(86%,340px);animation:missin 1.9s ease-out both!important}
 .ban.miss .missb{width:100%!important;margin:0!important}
 @keyframes missin{0%{opacity:0;transform:translate(-50%,-50%) scale(.9)}14%{opacity:1;transform:translate(-50%,-50%) scale(1.03)}22%{transform:translate(-50%,-50%) scale(1)}88%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
-</style><script id="rcpot-js">/* ---- shared potion basket (same key as Red's Way Home and the Rootcamp site): 10 different rounds or cases won = 1 potion, at most 1 potion earned per rolling 24 hours, basket holds 4 ---- */
+</style><script id="rcpot-js">/* ---- shared potion basket (same key as Red's Way Home and the Rootcamp site): 5 different rounds or cases won = 1 potion, at most 1 potion earned per rolling 24 hours, basket holds 4 ---- */
 window.RCPOT=(function(){
-var KEY='nwit246_potion_v1',NEED=10,CAP=4,DAILY=1,DAY=86400000;
+var KEY='nwit246_potion_v1',NEED=5,CAP=4,DAILY=1,DAY=86400000;
 function fl(a){var n=Date.now();return(Array.isArray(a)?a:[]).filter(function(x){return typeof x==='number'&&x<=n&&n-x<DAY})}
 function load(){var o=null;try{o=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}o=o&&typeof o==='object'?o:{};return{prog:Math.max(0,Math.min(NEED-1,+o.prog||0)),have:Math.max(0,Math.min(CAP,+o.have||0)),last:o.last||'',at:+o.at||0,done:(Array.isArray(o.done)?o.done.filter(function(x){return typeof x==='string'}):[]).slice(0,60),boss:fl(o.boss).slice(-3),made:+o.made||0,earned:fl(o.earned).slice(-4)}}
 function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
@@ -983,7 +983,7 @@ function pick(){SV.ch='final';
  var s=h('div',{class:'scr pick'});
  var list=CASES.map(function(c,i){return {c:c,i:i,lock:SV.ch!=='final'&&c.ch>10}});
  s.appendChild(h('div',{class:'toprow'},h('button',{type:'button',class:'rnd',onclick:randomCase},im('dice','dc'),h('span',{},h('b',{text:'Random case'}))),
-  h('button',{type:'button',class:'potb','aria-label':'Potion progress',onclick:function(){sfx('tap');var p=panel('ask');p.appendChild(im('t_potion','pimg'));p.appendChild(h('h2',{text:'Potions'}));p.appendChild(h('p',{text:'Win 10 different rounds or cases (in any game on this site) to earn a potion for your site pet. You can earn 1 potion every 24 hours, and the basket holds 4. Progress: '+RCPOT.load().prog+' of 10. In the basket: '+RCPOT.have()+'.'}));p.appendChild(bigBtn('Got it',closeOv,'gold'));openOv(p,'nodim')}},im('t_potion'),h('b',{text:'x'+RCPOT.have()}),h('span',{text:RCPOT.load().prog+'/10'}))));
+  h('button',{type:'button',class:'potb','aria-label':'Potion progress',onclick:function(){sfx('tap');var p=panel('ask');p.appendChild(im('t_potion','pimg'));p.appendChild(h('h2',{text:'Potions'}));p.appendChild(h('p',{text:'Win 5 different rounds or cases (in any game on this site) to earn a potion for your site pet. You can earn 1 potion every 24 hours, and the basket holds 4. Progress: '+RCPOT.load().prog+' of 5. In the basket: '+RCPOT.have()+'.'}));p.appendChild(bigBtn('Got it',closeOv,'gold'));openOv(p,'nodim')}},im('t_potion'),h('b',{text:'x'+RCPOT.have()}),h('span',{text:RCPOT.load().prog+'/5'}))));
  list=list.map(function(o,k){o.k=k;return o}).sort(function(p,q){return p.c.ch-q.c.ch||p.k-q.k});
  var pages=[],cur=null;list.forEach(function(o){if(!cur||cur.ch!==o.c.ch||cur.items.length>=6){cur={ch:o.c.ch,items:[]};pages.push(cur)}cur.items.push(o)});
  var np=pages.length;PP=Math.max(0,Math.min(np-1,PP));
