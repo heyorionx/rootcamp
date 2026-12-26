@@ -3,13 +3,31 @@
   var KEY = "rc_labparts";
   var parts = null;
   var KEEP = "rc_labparts_keep", KEEPDAYS = 14;
+  // Quietly re-reads the lab file with the remembered key, so the next page you open has the newest labs.
+  function refreshKeep(ko) {
+    try {
+      if (!ko.k || !window.crypto || !crypto.subtle) return;
+      fetch("labsims.bin", { cache: "no-store" }).then(function (r) { return r.ok ? r.arrayBuffer() : null; }).then(function (buf) {
+        if (!buf) return null;
+        var b = new Uint8Array(buf);
+        if (String.fromCharCode.apply(null, b.subarray(0, 5)) !== "RCLS2") return null;
+        var raw = Uint8Array.from(atob(ko.k), function (ch) { return ch.charCodeAt(0); });
+        return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]).then(function (ck) {
+          return crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(85, 97) }, ck, b.slice(97));
+        }).then(function (pl) {
+          var txt = new TextDecoder().decode(pl);
+          if (txt !== ko.v) { ko.v = txt; localStorage.setItem(KEEP, JSON.stringify(ko)); sessionStorage.setItem(KEY, txt); }
+        });
+      }).catch(function (e) { if (e && e.name === "OperationError") { try { localStorage.removeItem(KEEP); } catch (x) {} } });
+    } catch (e) {}
+  }
   try { var raw = sessionStorage.getItem(KEY); if (raw && !window.__rcLabs) parts = JSON.parse(raw); } catch (e) { parts = null; try { sessionStorage.removeItem(KEY); } catch (e2) {} }
   if (!parts && !window.__rcLabs) {
     try {
       var kr = localStorage.getItem(KEEP);
       if (kr) {
         var ko = JSON.parse(kr);
-        if (ko && ko.v && ko.t && (Date.now() - ko.t) < KEEPDAYS * 86400000) { parts = JSON.parse(ko.v); sessionStorage.setItem(KEY, ko.v); }
+        if (ko && ko.v && ko.t && (Date.now() - ko.t) < KEEPDAYS * 86400000) { parts = JSON.parse(ko.v); sessionStorage.setItem(KEY, ko.v); refreshKeep(ko); }
         else localStorage.removeItem(KEEP);
       }
     } catch (e) { parts = null; try { localStorage.removeItem(KEEP); } catch (e2) {} }
@@ -53,17 +71,18 @@
     function unlock(pw, fromGoogle) {
       if (!window.crypto || !crypto.subtle) { msg.textContent = "Unlocking needs the secure (https) website."; return Promise.resolve(); }
       btn.disabled = true; msg.textContent = "Unlocking\u2026";
+      var dkRaw = null;
       return fetch("labsims.bin", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("file"); return r.arrayBuffer(); }).then(function (buf) {
         var b = new Uint8Array(buf);
         var mg = String.fromCharCode.apply(null, b.subarray(0, 5)); if (mg !== "RCLS1" && mg !== "RCLS2") throw new Error("file");
         var iter = new DataView(buf).getUint32(5), salt = b.slice(9, 25), iv = b.slice(25, 37), ct = mg === "RCLS1" ? b.slice(37) : b.slice(37, 85);
         return crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]).then(function (k) {
           return crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: iter, hash: "SHA-256" }, k, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
-        }).then(function (key) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, ct); }).then(function (res) { if (mg === "RCLS1") return res; return crypto.subtle.importKey("raw", res, "AES-GCM", false, ["decrypt"]).then(function (ck) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(85, 97) }, ck, b.slice(97)); }); });
+        }).then(function (key) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, ct); }).then(function (res) { if (mg === "RCLS1") return res; dkRaw = res; return crypto.subtle.importKey("raw", res, "AES-GCM", false, ["decrypt"]).then(function (ck) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(85, 97) }, ck, b.slice(97)); }); });
       }).then(function (plain) {
         var txt = new TextDecoder().decode(plain);
         sessionStorage.setItem(KEY, txt);
-        try { if (kc.checked) localStorage.setItem(KEEP, JSON.stringify({ t: Date.now(), v: txt })); else localStorage.removeItem(KEEP); } catch (e3) {}
+        try { if (kc.checked) localStorage.setItem(KEEP, JSON.stringify({ t: Date.now(), v: txt, k: dkRaw ? btoa(String.fromCharCode.apply(null, new Uint8Array(dkRaw))) : "" })); else localStorage.removeItem(KEEP); } catch (e3) {}
         location.reload();
       }).catch(function (e) {
         btn.disabled = false;
