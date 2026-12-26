@@ -815,12 +815,13 @@ html{background:radial-gradient(ellipse at 50% 0,#1d3a56,#0d1b2b 70%) #0d1b2b}bo
 .ban.miss{top:42%;left:50%;width:min(86%,340px);animation:missin 1.9s ease-out both!important}
 .ban.miss .missb{width:100%!important;margin:0!important}
 @keyframes missin{0%{opacity:0;transform:translate(-50%,-50%) scale(.9)}14%{opacity:1;transform:translate(-50%,-50%) scale(1.03)}22%{transform:translate(-50%,-50%) scale(1)}88%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
-</style><script id="rcpot-js">/* ---- shared potion basket (same key as Red's Way Home and the Rootcamp site): 5 different rounds or cases won = 1 potion, at most 1 potion earned per rolling 24 hours, basket holds 4 ---- */
+</style><script id="rcpot-js">/* ---- shared potion basket (same key as Red's Way Home and the Rootcamp site): 5 different topics won in the same game = 1 potion, at most 1 potion earned per rolling 24 hours, basket holds 4 ---- */
 window.RCPOT=(function(){
-var KEY='nwit246_potion_v1',NEED=5,CAP=4,DAILY=1,DAY=86400000;
+var KEY='nwit246_potion_v1',NEED=5,CAP=4,DAILY=1,DAY=86400000,GAME='hound';
+function pgo(o){return(o&&o.pg&&o.pg[GAME])||{}}
 function fl(a){var n=Date.now();return(Array.isArray(a)?a:[]).filter(function(x){return typeof x==='number'&&x<=n&&n-x<DAY})}
-function load(){var o=null;try{o=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}o=o&&typeof o==='object'?o:{};return{prog:Math.max(0,Math.min(NEED-1,+o.prog||0)),have:Math.max(0,Math.min(CAP,+o.have||0)),last:o.last||'',at:+o.at||0,done:(Array.isArray(o.done)?o.done.filter(function(x){return typeof x==='string'}):[]).slice(0,60),boss:fl(o.boss).slice(-3),made:+o.made||0,earned:fl(o.earned).slice(-4)}}
-function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function load(){var o=null;try{o=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}o=o&&typeof o==='object'?o:{};return{prog:Math.max(0,Math.min(NEED-1,+pgo(o).prog||0)),have:Math.max(0,Math.min(CAP,+o.have||0)),last:o.last||'',at:+o.at||0,done:(Array.isArray(pgo(o).done)?pgo(o).done.filter(function(x){return typeof x==='string'}):[]).slice(0,60),boss:fl(o.boss).slice(-3),made:+o.made||0,earned:fl(o.earned).slice(-4)}}
+function save(o){try{var raw=JSON.parse(localStorage.getItem(KEY)||'null');raw=raw&&typeof raw==='object'?raw:{};var pg=raw.pg&&typeof raw.pg==='object'?raw.pg:{};pg[GAME]={prog:o.prog,done:o.done};var out={};for(var k in o)out[k]=o[k];out.pg=pg;out.prog=0;out.done=[];localStorage.setItem(KEY,JSON.stringify(out))}catch(e){}}
 function hrs(ms){var h=Math.ceil(ms/3600000);return h<=1?'in about an hour':'in about '+h+' hours'}
 function capWait(){var e=load().earned;return e.length?hrs(Math.min.apply(null,e)+DAY-Date.now()):'now'}
 function have(){return load().have}
@@ -831,16 +832,16 @@ function win(id){var o=load();if(o.done.indexOf(id)>-1)return{r:'repeat',o:o};
  save(o);return{r:r,o:load()}}
 function use(){var o=load();if(o.have<1)return false;o.have--;o.last=new Date().toDateString();o.at=Date.now();save(o);return true}
 function migrate(n){n=+n||0;if(n<1)return 0;var o=load(),a=Math.min(n,CAP-o.have);if(a>0){o.have+=a;save(o)}return a}
-function text(res){var o=res?res.o:load(),r=res?res.r:'progress',prog='Basket: '+o.prog+' of '+NEED+' different rounds or cases won toward the next potion.';
+function text(res){var o=res?res.o:load(),r=res?res.r:'progress',prog='Basket: '+o.prog+' of '+NEED+' different topics won in this game toward the next potion.';
  if(r==='got')return'You earned a potion for your site pet! It is in your basket ('+o.have+' of '+CAP+').';
  if(r==='full')return'Your basket is full ('+CAP+' potions), so this one was not added.';
  if(r==='capped')return'You already earned a potion in the last 24 hours, so none this time. The next one can come '+capWait()+'. Your progress is kept.';
- if(r==='repeat')return'You already won this one for your next potion, so it did not count again. Win a different one. '+prog;
+ if(r==='repeat')return'You already won this topic for your next potion, so it did not count again. Win a different topic. '+prog;
  return prog}
 var st=document.createElement('style');st.textContent='.potend,.potoffer,.pothome{display:flex;align-items:center;gap:10px;margin:8px 0;padding:8px 10px;border:2px solid #a07c4f;border-radius:12px;background:#fff3d9;color:#4a2c10;font:700 14px/1.3 "Trebuchet MS",system-ui,sans-serif;text-align:left;box-sizing:border-box}.potend img,.potoffer img,.pothome img{height:36px;width:auto;flex:none}.potend.got{background:#e6f7d4;border-color:#5a9a2a}.potoffer{flex-wrap:wrap}.potoffer .pt{flex:1 1 150px}.potoffer .pb{display:flex;gap:8px;width:100%}.potoffer button{flex:1;min-height:44px;border-radius:10px;border:2px solid #a07c4f;background:#fff;color:#4a2c10;font:800 15px "Trebuchet MS",system-ui,sans-serif;cursor:pointer}.potoffer button.y{background:#3b9a3b;border-color:#256625;color:#fff}.potoffer.fx{position:fixed;left:10px;right:10px;top:92px;z-index:60;max-width:460px;margin:0 auto;box-shadow:0 6px 18px rgba(0,0,0,.4)}';document.head.appendChild(st);
 function mk(cls,src,txt){var d=document.createElement('div');d.className=cls;if(src){var i=document.createElement('img');i.src=src;i.alt='';i.setAttribute('aria-hidden','true');d.appendChild(i)}var p=document.createElement('span');p.className='pt';p.textContent=txt;d.appendChild(p);return d}
 function endEl(res,src){return mk('potend'+(res&&res.r==='got'?' got':''),src,text(res))}
-function homeEl(src){var o=load();return mk('pothome',src,'Potions for your site pet: '+o.have+' of '+CAP+'. Next potion: '+o.prog+' of '+NEED+' different rounds or cases won. You can earn 1 potion every 24 hours.')}
+function homeEl(src){var o=load();return mk('pothome',src,'Potions for your site pet: '+o.have+' of '+CAP+'. Next potion: '+o.prog+' of '+NEED+' different topics won in this game. You can earn 1 potion every 24 hours.')}
 function clear(){[].forEach.call(document.querySelectorAll('.potoffer'),function(e){e.remove()})}
 function offer(src,fixed,onYes){clear();var o=mk('potoffer'+(fixed?' fx':''),src,'One heart left! Use your Heart Tonic to bring all your hearts back?');var b=document.createElement('div');b.className='pb';var y=document.createElement('button');y.type='button';y.className='y';y.textContent='Use my Heart Tonic';y.addEventListener('click',function(){o.remove();onYes()});var n=document.createElement('button');n.type='button';n.textContent='No thanks';n.addEventListener('click',function(){o.remove()});b.appendChild(y);b.appendChild(n);o.appendChild(b);return o}
 return{load:load,have:have,win:win,use:use,migrate:migrate,text:text,endEl:endEl,homeEl:homeEl,offer:offer,clear:clear,capWait:capWait,need:NEED,cap:CAP}
@@ -983,7 +984,7 @@ function pick(){SV.ch='final';
  var s=h('div',{class:'scr pick'});
  var list=CASES.map(function(c,i){return {c:c,i:i,lock:SV.ch!=='final'&&c.ch>10}});
  s.appendChild(h('div',{class:'toprow'},h('button',{type:'button',class:'rnd',onclick:randomCase},im('dice','dc'),h('span',{},h('b',{text:'Random case'}))),
-  h('button',{type:'button',class:'potb','aria-label':'Potion progress',onclick:function(){sfx('tap');var p=panel('ask');p.appendChild(im('t_potion','pimg'));p.appendChild(h('h2',{text:'Potions'}));p.appendChild(h('p',{text:'Win 5 different rounds or cases (in any game on this site) to earn a potion for your site pet. You can earn 1 potion every 24 hours, and the basket holds 4. Progress: '+RCPOT.load().prog+' of 5. In the basket: '+RCPOT.have()+'.'}));p.appendChild(bigBtn('Got it',closeOv,'gold'));openOv(p,'nodim')}},im('t_potion'),h('b',{text:'x'+RCPOT.have()}),h('span',{text:RCPOT.load().prog+'/5'}))));
+  h('button',{type:'button',class:'potb','aria-label':'Potion progress',onclick:function(){sfx('tap');var p=panel('ask');p.appendChild(im('t_potion','pimg'));p.appendChild(h('h2',{text:'Potions'}));p.appendChild(h('p',{text:'Win 5 different topics (chapters) in this game to earn a potion for your site pet. Each game keeps its own count. You can earn 1 potion every 24 hours, and the basket holds 4. Progress: '+RCPOT.load().prog+' of 5. In the basket: '+RCPOT.have()+'.'}));p.appendChild(bigBtn('Got it',closeOv,'gold'));openOv(p,'nodim')}},im('t_potion'),h('b',{text:'x'+RCPOT.have()}),h('span',{text:RCPOT.load().prog+'/5'}))));
  list=list.map(function(o,k){o.k=k;return o}).sort(function(p,q){return p.c.ch-q.c.ch||p.k-q.k});
  var pages=[],cur=null;list.forEach(function(o){if(!cur||cur.ch!==o.c.ch||cur.items.length>=6){cur={ch:o.c.ch,items:[]};pages.push(cur)}cur.items.push(o)});
  var np=pages.length;PP=Math.max(0,Math.min(np-1,PP));
@@ -1319,7 +1320,7 @@ function win(i){
  G.over=true;var C=G.C,cs=cast(C,i);var st=Math.max(1,3-Math.min(2,G.mist));if(G.drank)st=Math.min(st,2);
  var first=!SV.stars[C.id];if((SV.stars[C.id]||0)<st)SV.stars[C.id]=st;
  var key=C.s+i,newCard=!SV.cards[key];SV.cards[key]=1;
- var pres=RCPOT.win('hound:'+C.id),potion=pres.r==='got';
+ var pres=RCPOT.win('hound:'+C.ch),potion=pres.r==='got';
  save();clear();bar('Cases',pick);sfx('win');
  var s=h('div',{class:'scr end win'});
  s.appendChild(h('div',{class:'closed'},im('sh_closed')));
