@@ -27239,7 +27239,10 @@ window.V3TBFULL = {}; // book text removed (Step 4). v3tbFull falls back to the 
     right.appendChild(wk);
     var comp = v3companion();
     if (comp) { right.appendChild(h("hr", { class: "v3hr" })); right.appendChild(comp); }
-    grid.appendChild(left); grid.appendChild(right); wrap.appendChild(grid);
+    grid.appendChild(left); grid.appendChild(right); wrap.appendChild(grid); var cs = h("section", { class: "v3courses", "aria-label": "Courses", style: "margin-top:18px" }, h("p", { class: "v3wkl", text: "Courses" }),
+      h("div", { class: "v3card", style: "margin-top:8px" }, h("p", { class: "v3eyebrow", text: "Current course" }), h("h2", { text: "NWIT 246" }), h("p", { class: "v3meta", text: "Attacker Tools and Techniques" })),
+      h("a", { class: "v3card", href: "courses/sec701/", style: "display:block;margin-top:10px;text-decoration:none;color:inherit" }, h("p", { class: "v3eyebrow", text: "Coming soon" }), h("h2", { text: "Security 701" }), h("p", { class: "v3meta", text: "No content yet. Tap to see what is planned." })));
+    wrap.appendChild(cs);
     app.appendChild(wrap); addNav("home"); window.scrollTo(0, 0);
   }
 

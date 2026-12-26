@@ -1,0 +1,14 @@
+{
+  "id": "sec701",
+  "code": "Security 701",
+  "name": "Security 701",
+  "status": "coming-soon",
+  "games": [
+    "hound",
+    "pip",
+    "sortit",
+    "traps"
+  ],
+  "labsims": false,
+  "storagePrefix": "sec701_"
+}

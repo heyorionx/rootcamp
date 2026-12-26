@@ -1,0 +1,15 @@
+{
+  "id": "nwit246",
+  "code": "NWIT 246",
+  "name": "Attacker Tools and Techniques",
+  "status": "active",
+  "games": [
+    "hound",
+    "pip",
+    "sortit",
+    "traps",
+    "reds"
+  ],
+  "labsims": true,
+  "storagePrefix": "nwit246_"
+}
