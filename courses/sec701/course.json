@@ -5,10 +5,16 @@
   "status": "coming-soon",
   "games": [
     "hound",
-    "pip",
     "sortit",
-    "traps"
+    "traps",
+    "reds"
   ],
   "labsims": false,
-  "storagePrefix": "sec701_"
+  "quickQuiz": false,
+  "commandDrill": false,
+  "todayActions": ["warmUp", "reviewConcepts"],
+  "unit": "Module",
+  "savedSessions": false,
+  "storagePrefix": "sec701_",
+  "gamesFile": "games.json"
 }

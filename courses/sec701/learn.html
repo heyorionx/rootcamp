@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rootcamp - Security 701 Learn</title>
+<style>body{margin:0;background:#0f1a2b;color:#f3efe2;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:42rem;margin:0 auto;padding:18px}h1{margin:.2em 0}.muted{color:#b9c3d3}
+details{background:#12343c;border:1px solid #2d5a63;border-radius:14px;margin:10px 0;padding:10px 14px}summary{cursor:pointer;font-weight:700}
+.done summary::after{content:" \2713";color:#ffe27a}button,a.btn{padding:7px 14px;border-radius:10px;border:0;background:#ffe27a;color:#3b2a1a;font-weight:700;text-decoration:none;font-size:14px;cursor:pointer}
+li{margin:4px 0}.tools a{margin-right:8px}</style></head>
+<body><main><h1>Learn: Security 701</h1><p class="muted">Short study notes, one per module, written for Rootcamp. Upload your own book on the course page to jump to the matching pages.</p>
+<p class="tools"><a class="btn" href="./">Book, files and backup</a> <span class="muted">Practice games for this course are coming once questions are added.</span></p>
+<div id="list"></div></main>
+<script src="../../shared/course-bar.js" data-course="sec701"></script>
+<script>(function(){var K=RC_KEY="sec701_learn_v1",st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+function el(t,x,k){var e=document.createElement(t);for(var a in x||{}){if(a==="text")e.textContent=x[a];else if(a.slice(0,2)==="on")e.addEventListener(a.slice(2),x[a]);else e.setAttribute(a,x[a])}(k||[]).forEach(function(c){e.appendChild(c)});return e}
+fetch("lessons.json").then(function(r){return r.json()}).then(function(d){var L=document.getElementById("list");
+d.modules.forEach(function(m){var ul=el("ul"),dt=el("details",{class:st[m.n]?"done":""},[el("summary",{text:"Module "+m.n+": "+m.title})]);
+m.notes.forEach(function(n){ul.appendChild(el("li",{text:n}))});dt.appendChild(ul);
+dt.appendChild(el("p",{class:"muted",text:"Lessons: "+m.lessons.map(function(l){return l.id+" "+l.title}).join(" | ")+" (book p."+m.page+")"}));
+var b=el("button",{text:st[m.n]?"Mark as not done":"Mark as done",onclick:function(){st[m.n]=!st[m.n];save();dt.className=st[m.n]?"done":"";b.textContent=st[m.n]?"Mark as not done":"Mark as done"}});dt.appendChild(b);L.appendChild(dt)})})})();</script></body></html>

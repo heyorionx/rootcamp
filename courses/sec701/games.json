@@ -1,0 +1,19 @@
+{
+ "course": "sec701",
+ "code": "Security 701",
+ "games": {
+  "hound": {
+   "verified": false
+  },
+  "sortit": {
+   "verified": false
+  },
+  "traps": {
+   "verified": false
+  },
+  "reds": {
+   "verified": false
+  }
+ },
+ "chapterNames": {}
+}

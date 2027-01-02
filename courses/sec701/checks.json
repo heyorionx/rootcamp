@@ -1,0 +1,84 @@
+{
+  "note": 
+"Check your understanding questions for Security 701, written for this site. Key = lesson id + concept number (counting from 0). Each item: q (question), o (options), a (index of the right option), w (one-line why). Add more topics here; nothing else needs to change."
+,
+  "items": {
+    "1.1.0": [
+      {"q":"A hospital lets only authorized staff open patient records. Which goal is this mainly protecting?","o":["Availability","Confidentiality","Integrity","Non-repudiation"],"a":1,"c":"Confidentiality","w":"Confidentiality means only allowed people can read the information."},
+      {"q":"Ransomware locks staff out of the scheduling system in the middle of the day. Which goal took the hit?","o":["Availability","Confidentiality","Integrity"],"a":0,"c":"Availability","w":"Availability means authorized people can reach the information when they need it."},
+      {"q":"Someone quietly changes a price in a database without approval. Which goal was broken?","o":["Confidentiality","Availability","Integrity"],"a":2,"c":"Integrity","w":"Integrity means the data stays as intended and only approved people change it."},
+      {"q":"Why is the triad sometimes written AIC instead of CIA?","o":["The order of the three goals changed","So it is not confused with a government agency","AIC is the official standard name","Availability matters most"],"a":1,"c":"The AIC name","w":"The letters are swapped only to avoid mixing it up with the agency."}
+    ],
+    "1.1.1": [
+      {"q":"What does non-repudiation stop a person from doing?","o":["Reading a file they should not read","Denying they created, changed or sent something","Logging in from two places","Copying data to a USB drive"],"a":1,"c":"What non-repudiation means","w":"Non-repudiation means no denying what you did."},
+      {"q":"Which of these best supports non-repudiation?","o":["A shared admin password","A screen lock","A digital signature","A faster internet link"],"a":2,"c":"Digital signatures and logs","w":"Digital signatures and secure logs act as the witness."},
+      {"q":"A user says, I never approved that payment. The system shows a signed approval from their own unique account. What property lets the company answer this?","o":["Non-repudiation","Availability","Confidentiality"],"a":0,"c":"Non-repudiation in practice","w":"A trustworthy record tied to one person means they cannot deny it."}
+    ],
+    "1.1.2": [
+      {"q":"A team lists all its systems and judges the risks and weak spots. Which function is this?","o":["Respond","Identify","Recover","Detect"],"a":1,"c":"Identify","w":"Identify is learning what you have and judging risks, threats and weak spots."},
+      {"q":"Monitoring that raises an alert about unusual logins is which function?","o":["Protect","Recover","Detect","Identify"],"a":2,"c":"Detect","w":"Detect is watching so you notice new problems."},
+      {"q":"After an attack gets through, the team restores systems and data from backups. Which function?","o":["Recover","Respond","Protect"],"a":0,"c":"Recover","w":"Recover restores what other controls could not save."},
+      {"q":"Finding, studying, containing and removing a threat is which function?","o":["Detect","Identify","Respond","Recover"],"a":2,"c":"Respond","w":"Respond is dealing with the threat itself."}
+    ],
+    "1.1.3": [
+      {"q":"What does a gap analysis find?","o":["Which employees are not trained","Where your security differs from what the framework asks for","How many attacks happened last year","Which vendor is cheapest"],"a":1,"c":"What a gap analysis finds","w":"It measures the distance between where you are and the framework target."},
+      {"q":"When is a gap analysis most likely done?","o":["Only after a breach","Every night","When adopting a framework or when a new rule or law applies","Never, it is optional paperwork"],"a":2,"c":"When to do one","w":"It is done at adoption or when new rules apply, then repeated every few years."},
+      {"q":"Why do companies often bring in outside consultants for it?","o":["The rules can be complicated and outsiders bring fresh eyes","Law requires it","Employees are not allowed to see the framework"],"a":0,"c":"Why use consultants","w":"Complex rules plus an outside view make the review more reliable."}
+    ],
+    "1.1.4": [
+      {"q":"A running program opens a file on a server. In access control terms, which one is the subject?","o":["The file","The server","The program","The folder"],"a":2,"c":"Subjects","w":"The subject is whatever asks for access."},
+      {"q":"Which of these is an object?","o":["A database","A logged-in user","A device asking to connect"],"a":0,"c":"Objects","w":"Objects are the resources being asked for: files, apps, databases, servers, networks."},
+      {"q":"What do rights or permissions define?","o":["How fast a subject can connect","What a subject may do to an object","Who owns the building","Which objects are encrypted"],"a":1,"c":"Permissions","w":"Permissions connect subjects to objects."}
+    ],
+    "1.1.5": [
+      {"q":"Typing a password to prove you are who your ID says is which step?","o":["Identification","Authorization","Authentication","Accounting"],"a":2,"c":"Authentication","w":"Authentication proves you really are that ID."},
+      {"q":"Creating a unique ID for a new employee is which step?","o":["Identification","Authentication","Accounting"],"a":0,"c":"Identification","w":"Identification gives each user, device or process a unique ID."},
+      {"q":"In which authorization model does the system set rules that nobody can change?","o":["Discretionary","Mandatory","Optional","Open"],"a":1,"c":"Mandatory and discretionary models","w":"In a mandatory model the system sets the rules. In a discretionary one the owner hands out rights."},
+      {"q":"Tracking what each ID used and alerting on unauthorized attempts is which step?","o":["Accounting","Authorization","Identification","Authentication"],"a":0,"c":"Accounting","w":"Accounting is tracking use and raising alerts."}
+    ],
+    "1.1.6": [
+      {"q":"An online shop only allows an order when valid payment is on file. Which step is this?","o":["Identification","Accounting","Authorization","Authentication"],"a":2,"c":"Authorization","w":"Authorization decides what an ID is allowed to do."},
+      {"q":"The shop records what each customer did so they cannot deny placing an order. Which step?","o":["Accounting","Authentication","Identification"],"a":0,"c":"Accounting","w":"Accounting keeps the record."},
+      {"q":"Why must the shop\u0027s server also prove its identity to customers\u0027 browsers?","o":["Customers asked for it","The four steps apply to machines as well as people","Servers do not need passwords","It speeds up checkout"],"a":1,"c":"Machines need the steps too","w":"Systems need all four steps too."}
+    ],
+    "1.2.0": [
+      {"q":"Which is the best description of a security control?","o":["Any tool, rule or practice that helps keep a system or its data safe","Only a piece of software","A report written after an attack","A job title"],"a":0,"c":"What a control is","w":"Controls include procedures, activities and technology."},
+      {"q":"Which of these is a control?","o":["A firewall rule","A vendor\u0027s sales brochure","A rumor about an attack"],"a":0,"c":"Examples of controls","w":"A firewall rule is a tool that reduces risk. The others do not."},
+      {"q":"Security work sits inside the wider job of managing what?","o":["Office supplies","Business risk","Software licenses","Employee schedules"],"a":1,"c":"Controls and business risk","w":"Controls exist to reduce business risk."}
+    ],
+    "1.2.1": [
+      {"q":"Cameras, locks, alarms and gates belong to which control category?","o":["Technical","Managerial","Physical","Operational"],"a":2,"c":"Physical controls","w":"Physical controls are things in the real world."},
+      {"q":"A firewall is which category?","o":["Technical","Physical","Operational"],"a":0,"c":"Technical controls","w":"Technical controls are built into hardware, software or firmware."},
+      {"q":"A security awareness training program run by people is mainly which category?","o":["Technical","Operational","Physical","Managerial"],"a":1,"c":"Operational controls","w":"Operational controls are mainly done by people."},
+      {"q":"Identifying risk and choosing which other controls to use is which category?","o":["Managerial","Technical","Physical","Operational"],"a":0,"c":"Managerial controls","w":"Managerial controls are about oversight of the system."}
+    ],
+    "1.2.2": [
+      {"q":"Logs that record a break-in attempt are which type of control?","o":["Preventive","Corrective","Detective","Directive"],"a":2,"c":"Detective controls","w":"Detective controls notice and record, during an attack."},
+      {"q":"A backup that restores data damaged by an attack is which type?","o":["Corrective","Preventive","Detective"],"a":0,"c":"Corrective controls","w":"Corrective controls reduce the damage afterward."},
+      {"q":"Antimalware that blocks a file before it runs is which type?","o":["Corrective","Detective","Preventive","Compensating"],"a":2,"c":"Preventive controls","w":"Preventive controls lower the chance an attack works, before it happens."},
+      {"q":"Which timing matches a detective control?","o":["Before an attack","During an attack","After an attack"],"a":1,"c":"Control timing","w":"Before is preventive, during is detective, after is corrective."}
+    ],
+    "1.2.3": [
+      {"q":"A sign warns that trespassers will be prosecuted. Which control type is this?","o":["Preventive","Directive","Compensating","Deterrent"],"a":3,"c":"Deterrent controls","w":"A deterrent discourages without physically stopping anyone."},
+      {"q":"A legacy system cannot be patched, so only a few hosts are allowed to reach it. Which type?","o":["Compensating","Directive","Deterrent"],"a":0,"c":"Compensating controls","w":"A compensating control gives similar protection a different way."},
+      {"q":"A written acceptable use policy tells staff how to behave. Which type?","o":["Deterrent","Corrective","Directive","Detective"],"a":2,"c":"Directive controls","w":"Directive controls tell people how to behave."}
+    ],
+    "1.2.4": [
+      {"q":"Who is responsible for IT overall in an organization?","o":["CIO","ISSO","SOC analyst","Every employee equally"],"a":0,"c":"The CIO","w":"The Chief Information Officer is responsible for IT overall."},
+      {"q":"Who usually leads the security department in a larger organization?","o":["Help desk manager","CISO or CSO","Facilities manager"],"a":1,"c":"The CISO","w":"A Chief Information Security Officer or Chief Security Officer leads it."},
+      {"q":"Who carries the outside responsibility called due care or liability?","o":["Interns","Contractors only","Directors and owners","The help desk"],"a":2,"c":"Due care and liability","w":"Directors and owners carry it, though everyone shares some."},
+      {"q":"What must non-technical staff do?","o":["Follow the policy and the law","Configure the firewall","Run the SOC","Nothing, security is IT\u0027s job"],"a":0,"c":"Staff duties","w":"Everyone has a part in security."}
+    ],
+    "1.2.5": [
+      {"q":"Which of these is a typical security duty?","o":["Writing the sales forecast","Creating and testing business continuity and disaster recovery plans","Designing the company logo","Negotiating office leases"],"a":1,"c":"Typical duties","w":"Continuity and disaster recovery planning is part of security work."},
+      {"q":"Why do security people need skills beyond technology?","o":["They never touch technology","The work also involves people, planning and paperwork","Technology skills are not required"],"a":1,"c":"Beyond technology","w":"Security work blends technology with people, planning and paperwork."},
+      {"q":"Setting up access to documents and user privilege profiles is mainly about what?","o":["Controlling who can reach what","Buying new laptops","Writing marketing copy","Training the help desk"],"a":0,"c":"Access management","w":"It is part of managing access."}
+    ],
+    "1.2.6": [
+      {"q":"Where do professionals watch over and protect important assets, often in larger organizations?","o":["A help desk","A security operations center (SOC)","A data warehouse","A call center"],"a":1,"c":"The SOC","w":"A SOC is expensive to run, so mostly big organizations have one."},
+      {"q":"What does DevSecOps add to DevOps?","o":["Security people, so security is part of every stage","More developers","A new programming language"],"a":0,"c":"DevSecOps","w":"DevSecOps makes security part of the whole process."},
+      {"q":"What does shift left mean?","o":["Moving servers to another site","Thinking about security early, at requirements and planning","Doing security checks only at the end","Letting developers skip testing"],"a":1,"c":"Shift left","w":"Start early instead of bolting security on at the end."},
+      {"q":"Which team is the single point of contact for reporting security incidents?","o":["CIRT, CSIRT or CERT","The finance team","The marketing team","The facilities team"],"a":0,"c":"Incident response teams","w":"A computer incident response team is the one contact for incidents."}
+    ]
+  }
+}

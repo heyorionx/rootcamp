@@ -5,11 +5,17 @@
   "status": "active",
   "games": [
     "hound",
-    "pip",
     "sortit",
     "traps",
-    "reds"
+    "reds",
+    "pip"
   ],
   "labsims": true,
-  "storagePrefix": "nwit246_"
+  "quickQuiz": true,
+  "commandDrill": true,
+  "todayActions": ["quickQuiz", "commandDrill"],
+  "unit": "Chapter",
+  "savedSessions": true,
+  "storagePrefix": "nwit246_",
+  "gamesFile": "games.json"
 }

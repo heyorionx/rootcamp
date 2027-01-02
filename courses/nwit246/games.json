@@ -1,0 +1,1627 @@
+{
+ "course": "nwit246",
+ "code": "NWIT 246",
+ "games": {
+  "hound": {
+   "verified": true,
+   "chapters": {
+    "8": [
+     {
+      "t": "Brute force",
+      "k": []
+     },
+     {
+      "t": "Dictionary attack",
+      "k": []
+     },
+     {
+      "t": "Rainbow attack",
+      "k": []
+     },
+     {
+      "t": "Password salting",
+      "k": []
+     },
+     {
+      "t": "Timestomp",
+      "k": []
+     },
+     {
+      "t": "AuditPol",
+      "k": []
+     },
+     {
+      "t": "CCleaner",
+      "k": []
+     },
+     {
+      "t": "Alternate data streams",
+      "k": []
+     }
+    ],
+    "10": [
+     {
+      "t": "MAC flooding",
+      "k": []
+     },
+     {
+      "t": "ARP poisoning",
+      "k": []
+     },
+     {
+      "t": "Port mirroring",
+      "k": []
+     },
+     {
+      "t": "MAC spoofing",
+      "k": []
+     }
+    ],
+    "11": [
+     {
+      "t": "HTTP tunneling",
+      "k": []
+     },
+     {
+      "t": "ICMP tunneling",
+      "k": []
+     },
+     {
+      "t": "ACK tunneling",
+      "k": []
+     },
+     {
+      "t": "Fragmentation",
+      "k": []
+     }
+    ],
+    "7": [
+     {
+      "t": "Misconfigurations",
+      "k": []
+     },
+     {
+      "t": "Default settings",
+      "k": []
+     },
+     {
+      "t": "Buffer overflows",
+      "k": []
+     },
+     {
+      "t": "Unpatched servers",
+      "k": []
+     },
+     {
+      "t": "Design flaws",
+      "k": []
+     },
+     {
+      "t": "Operating system flaws",
+      "k": []
+     },
+     {
+      "t": "Application flaws",
+      "k": []
+     },
+     {
+      "t": "Open services",
+      "k": []
+     }
+    ],
+    "9": [
+     {
+      "t": "Crypter",
+      "k": []
+     },
+     {
+      "t": "Obfuscator",
+      "k": []
+     },
+     {
+      "t": "Packer",
+      "k": []
+     },
+     {
+      "t": "Exploit",
+      "k": []
+     },
+     {
+      "t": "Injector",
+      "k": []
+     },
+     {
+      "t": "Dropper",
+      "k": []
+     },
+     {
+      "t": "Payload",
+      "k": []
+     },
+     {
+      "t": "Server",
+      "k": []
+     }
+    ],
+    "12": [
+     {
+      "t": "Website defacement",
+      "k": []
+     },
+     {
+      "t": "Directory traversal",
+      "k": []
+     },
+     {
+      "t": "DNS server hijacking",
+      "k": []
+     },
+     {
+      "t": "Cookie parameter tampering",
+      "k": []
+     },
+     {
+      "t": "Username enumeration",
+      "k": []
+     },
+     {
+      "t": "Union-based injection",
+      "k": []
+     },
+     {
+      "t": "Time-based blind SQL",
+      "k": []
+     },
+     {
+      "t": "Hash stealing",
+      "k": []
+     }
+    ],
+    "13": [
+     {
+      "t": "WEP",
+      "k": []
+     },
+     {
+      "t": "WPA",
+      "k": []
+     },
+     {
+      "t": "WPA2",
+      "k": []
+     },
+     {
+      "t": "Evil twin",
+      "k": []
+     },
+     {
+      "t": "Jamming",
+      "k": []
+     },
+     {
+      "t": "BlueSmack",
+      "k": []
+     },
+     {
+      "t": "Bluejacking",
+      "k": []
+     },
+     {
+      "t": "Bluebugging",
+      "k": []
+     }
+    ],
+    "14": [
+     {
+      "t": "Session riding",
+      "k": []
+     },
+     {
+      "t": "DNS poisoning",
+      "k": []
+     },
+     {
+      "t": "Cybersquatting",
+      "k": []
+     },
+     {
+      "t": "Domain snipping",
+      "k": []
+     },
+     {
+      "t": "Side channel attack",
+      "k": []
+     },
+     {
+      "t": "Man-in-the-cloud attack",
+      "k": []
+     },
+     {
+      "t": "Session hijacking through XSS",
+      "k": []
+     },
+     {
+      "t": "Wrapping attack",
+      "k": []
+     }
+    ],
+    "15": [
+     {
+      "t": "DES",
+      "k": []
+     },
+     {
+      "t": "3DES",
+      "k": []
+     },
+     {
+      "t": "AES",
+      "k": []
+     },
+     {
+      "t": "Blowfish",
+      "k": []
+     },
+     {
+      "t": "MD5",
+      "k": []
+     },
+     {
+      "t": "SHA-1",
+      "k": []
+     },
+     {
+      "t": "RSA",
+      "k": []
+     },
+     {
+      "t": "Diffie-Hellman",
+      "k": []
+     }
+    ]
+   }
+  },
+  "pip": {
+   "verified": true,
+   "chapters": {
+    "11": [
+     {
+      "t": "UFW firewall commands",
+      "k": [
+       "ufw",
+       "ufw lab",
+       "lab 01",
+       "sudo ufw enable",
+       "status",
+       "default deny incoming",
+       "default allow outgoing",
+       "delete a rule",
+       "logging"
+      ]
+     },
+     {
+      "t": "Allow and deny rules for the gate",
+      "k": [
+       "Allow SSH",
+       "Allow HTTP",
+       "Deny Telnet",
+       "port 22",
+       "port 80",
+       "port 23",
+       "incoming",
+       "outgoing",
+       "rule order"
+      ]
+     }
+    ]
+   },
+   "commands": true
+  },
+  "sortit": {
+   "verified": true,
+   "chapters": {
+    "7": [
+     {
+      "t": "CVSS ratings",
+      "k": [
+       "Low",
+       "Medium",
+       "High",
+       "Critical",
+       "2.1",
+       "3.7",
+       "4.3",
+       "6.8",
+       "7.2",
+       "8.8",
+       "9.0",
+       "10.0"
+      ]
+     }
+    ],
+    "8": [
+     {
+      "t": "Which job is it?",
+      "k": [
+       "Password attack",
+       "Covering tracks",
+       "Password defense",
+       "Brute force",
+       "Dictionary attack",
+       "Rainbow attack",
+       "Timestomp",
+       "AuditPol",
+       "CCleaner",
+       "Alternate data streams",
+       "Password salting"
+      ]
+     }
+    ],
+    "9": [
+     {
+      "t": "Malware parts",
+      "k": [
+       "Disguises it",
+       "Runs or delivers it",
+       "Is the malicious part",
+       "Crypter",
+       "Obfuscator",
+       "Packer",
+       "Exploit",
+       "Injector",
+       "Dropper",
+       "Payload",
+       "Server"
+      ]
+     }
+    ],
+    "10": [
+     {
+      "t": "Sniffing, hijacking or DoS?",
+      "k": [
+       "Switch sniffing",
+       "Session hijack",
+       "DoS attack",
+       "MAC flooding",
+       "ARP poisoning",
+       "MAC spoofing",
+       "TCP/IP hijack",
+       "UDP hijack",
+       "DNS spoofing",
+       "Teardrop",
+       "Land attack",
+       "Phlashing",
+       "Ping flood"
+      ]
+     },
+     {
+      "t": "Switch sniffing methods",
+      "k": [
+       "MAC spoofing",
+       "MAC flooding",
+       "ARP poisoning",
+       "Port mirroring",
+       "Changes the driver's MAC to look like an allowed device",
+       "Looks like an allowed device",
+       "Overflows the CAM table",
+       "Switch then broadcasts to all ports",
+       "Links the attacker's MAC to the gateway IP",
+       "Forged ARP replies redirect packets",
+       "Duplicates a port's traffic to another device",
+       "Copies traffic to a monitoring port"
+      ]
+     }
+    ],
+    "11": [
+     {
+      "t": "IDS, firewalls, evasion, honeypots",
+      "k": [
+       "IDS type",
+       "Firewall technology",
+       "Firewall evasion",
+       "Honeypot tool",
+       "Signature-based",
+       "Anomaly-based",
+       "Packet filtering",
+       "Stateful inspection",
+       "Fragmentation",
+       "ICMP tunneling",
+       "Source routing",
+       "KFSensor",
+       "Honeyd",
+       "Sebek"
+      ]
+     },
+     {
+      "t": "Signs of intrusion",
+      "k": [
+       "Host sign",
+       "Network sign",
+       "Other system sign",
+       "Log sign",
+       "Unknown files inserted",
+       "Altered file attributes",
+       "Unusual port suddenly in use",
+       "Unusual protocol suddenly in use",
+       "New or unusual account names",
+       "Group changes",
+       "Missing logs",
+       "Short or incomplete logs"
+      ]
+     },
+     {
+      "t": "Firewall evasion and finding a firewall",
+      "k": [
+       "Tunnel it",
+       "Fake it or avoid it",
+       "Find the firewall",
+       "HTTP tunneling",
+       "ICMP tunneling",
+       "ACK tunneling",
+       "Spoofing",
+       "Source routing",
+       "IP addressing",
+       "Fragmentation",
+       "Port scanning",
+       "Banner grabbing",
+       "Firewalking"
+      ]
+     },
+     {
+      "t": "Honeypot tools and detection",
+      "k": [
+       "Honeypot tool",
+       "Spotting a honeypot",
+       "KFSensor",
+       "HoneyBOT",
+       "HoneyDrive",
+       "Honeyd",
+       "Sebek",
+       "Probing services",
+       "NetBIOS requests",
+       "Tarpits",
+       "Illegal instruction timing"
+      ]
+     },
+     {
+      "t": "IDS detection types",
+      "k": [
+       "Signature-based",
+       "Anomaly-based",
+       "Protocol-based",
+       "Compares traffic to a database of known patterns",
+       "Matches known attacks",
+       "Compares behavior to a baseline of normal",
+       "Flags anything that is not normal",
+       "Looks for malformed messages",
+       "Looks for sequencing errors"
+      ]
+     }
+    ],
+    "12": [
+     {
+      "t": "Server, app or SQL injection?",
+      "k": [
+       "Web server attack",
+       "Web app attack",
+       "SQL injection",
+       "Website defacement",
+       "Directory traversal",
+       "DNS server hijacking",
+       "Username enumeration",
+       "Cookie parameter tampering",
+       "Session attacks",
+       "Union-based injection",
+       "Time-based blind SQL",
+       "Char encoding"
+      ]
+     },
+     {
+      "t": "Injection method or database connection attack?",
+      "k": [
+       "Injection method",
+       "Database connection attack",
+       "Web script injection",
+       "LDAP injection",
+       "XPath injection",
+       "SMTP injection",
+       "Connection string injection",
+       "Connection string parameter pollution",
+       "Hash stealing",
+       "Connection pool DoS"
+      ]
+     },
+     {
+      "t": "SQL injection goal or IDS evasion?",
+      "k": [
+       "SQL injection goal",
+       "IDS evasion trick",
+       "Remote code execution",
+       "Compromise data integrity",
+       "Bypass authentication",
+       "Information disclosure",
+       "Compromise data availability",
+       "Char encoding",
+       "In-line comment",
+       "Obfuscated codes",
+       "Hex coding",
+       "Manipulating white space"
+      ]
+     }
+    ],
+    "13": [
+     {
+      "t": "Wi-Fi security, EAP or attack?",
+      "k": [
+       "Wi-Fi security",
+       "EAP family",
+       "Wireless attack",
+       "WEP",
+       "WPA2",
+       "CCMP",
+       "LEAP",
+       "PEAP",
+       "RADIUS",
+       "Jamming",
+       "Evil twin",
+       "Wardriving"
+      ]
+     },
+     {
+      "t": "Bluetooth attack or BlueZ command?",
+      "k": [
+       "Bluetooth attack",
+       "BlueZ command",
+       "BlueSmack",
+       "Bluejacking",
+       "Bluesnarfing",
+       "Bluebugging",
+       "hciconfig",
+       "hcitool scan",
+       "sdptool browse",
+       "l2ping"
+      ]
+     },
+     {
+      "t": "BYOD risk or MDM feature?",
+      "k": [
+       "BYOD risk",
+       "MDM feature",
+       "Data leaks",
+       "Confidential data exposure",
+       "Improper disposal",
+       "Many device types",
+       "Bypassed security policies",
+       "Passcode",
+       "Remote lock and wipe",
+       "Policy enforcement",
+       "Inventory checking",
+       "Alerts and monitoring"
+      ]
+     },
+     {
+      "t": "Android or iOS?",
+      "k": [
+       "Android",
+       "iOS",
+       "Rooting",
+       "Developed by Google",
+       "Open-source platform",
+       "Attackers can view the source code",
+       "Jailbreaking",
+       "Cocoa Touch",
+       "Core OS",
+       "Core Services",
+       "Media"
+      ]
+     }
+    ],
+    "14": [
+     {
+      "t": "Cloud type, service model or advantage?",
+      "k": [
+       "Cloud type",
+       "Service model",
+       "Cloud advantage",
+       "Public cloud",
+       "Community cloud",
+       "Hybrid cloud",
+       "IaaS",
+       "PaaS",
+       "SaaS",
+       "Rapid elasticity",
+       "Measured service",
+       "Resource pooling"
+      ]
+     },
+     {
+      "t": "Fake a name, take a session or other attack?",
+      "k": [
+       "Fake or steal a name",
+       "Take over a session or service",
+       "Other cloud attack",
+       "DNS poisoning",
+       "Cybersquatting",
+       "Domain snipping",
+       "Session riding",
+       "Session hijacking through XSS",
+       "Service hijacking through network sniffing",
+       "Wrapping attack",
+       "Side channel",
+       "Man-in-the-cloud attack"
+      ]
+     },
+     {
+      "t": "Which security control type?",
+      "k": [
+       "Deterrent",
+       "Preventive",
+       "Detective",
+       "Corrective",
+       "Make the system more difficult to attack",
+       "Decrease attacks",
+       "Harden the system against attacks",
+       "Recognize and stop attacks",
+       "Identify incidents when they happen",
+       "Take action as needed",
+       "Lessen the aftermath of an incident",
+       "Limit the damage"
+      ]
+     },
+     {
+      "t": "Cloud threat, OWASP risk or IoT challenge?",
+      "k": [
+       "Cloud threat",
+       "OWASP risk",
+       "IoT challenge",
+       "Multi-tenancy",
+       "Malicious insiders",
+       "Hardware failure",
+       "Injection",
+       "Broken access control",
+       "Insufficient logging and monitoring",
+       "Default, weak, and hardcoded credentials",
+       "Difficult-to-update firmware and OS",
+       "Clear text protocols and open ports"
+      ]
+     },
+     {
+      "t": "Short range or long range?",
+      "k": [
+       "Short-range protocol",
+       "Medium or long-range protocol",
+       "NFC",
+       "RFID",
+       "Li-Fi",
+       "Z-wave",
+       "LoRaWAN",
+       "Sigfox",
+       "VSAT",
+       "Cellular"
+      ]
+     }
+    ],
+    "15": [
+     {
+      "t": "Cipher, hash or attack?",
+      "k": [
+       "Symmetric cipher",
+       "Hash algorithm",
+       "Cryptography attack",
+       "DES",
+       "AES",
+       "Blowfish",
+       "MD5",
+       "SHA-1",
+       "SHA-3",
+       "Known plain text",
+       "Rubber hose",
+       "Timing"
+      ]
+     },
+     {
+      "t": "Symmetric or asymmetric?",
+      "k": [
+       "Symmetric",
+       "Asymmetric",
+       "DES",
+       "AES",
+       "Blowfish",
+       "RC5",
+       "RSA",
+       "Diffie-Hellman",
+       "ECC"
+      ]
+     },
+     {
+      "t": "Which PKI authority?",
+      "k": [
+       "CA",
+       "RA",
+       "VA",
+       "Issues the digital certificate",
+       "Controller of the PKI certificates",
+       "Acts as the verifier for the CA",
+       "Takes registration work off the CA",
+       "Verifies the validity of a digital certificate",
+       "Uses the X.509 standard and RFC 5280"
+      ]
+     },
+     {
+      "t": "Encryption tool or secure connection?",
+      "k": [
+       "Encryption tool",
+       "Secure connection",
+       "BitLocker",
+       "EFS",
+       "VeraCrypt",
+       "SSL",
+       "TLS",
+       "OpenSSL"
+      ]
+     }
+    ]
+   }
+  },
+  "traps": {
+   "verified": true,
+   "chapters": {
+    "7": [
+     {
+      "t": "Active vs passive assessment",
+      "k": [
+       "Active",
+       "passive assessment"
+      ]
+     },
+     {
+      "t": "CVE vs NVD vs CWE vs CAPEC vs CVSS",
+      "k": [
+       "CVE",
+       "NVD",
+       "CWE",
+       "CAPEC",
+       "CVSS"
+      ]
+     },
+     {
+      "t": "Tree-based vs inference-based assessment",
+      "k": [
+       "Tree-based",
+       "inference-based assessment"
+      ]
+     },
+     {
+      "t": "Product-based vs service-based solution",
+      "k": [
+       "Product-based",
+       "service-based solution"
+      ]
+     },
+     {
+      "t": "Qualys vs Nessus Professional",
+      "k": [
+       "Qualys",
+       "Nessus Professional"
+      ]
+     },
+     {
+      "t": "Vulnerability report vs vulnerability summary",
+      "k": [
+       "Vulnerability report",
+       "vulnerability summary"
+      ]
+     }
+    ],
+    "8": [
+     {
+      "t": "Rootkit vs backdoor vs spyware",
+      "k": [
+       "Rootkit",
+       "backdoor",
+       "spyware"
+      ]
+     },
+     {
+      "t": "Steganography vs NTFS data streams vs slack space",
+      "k": [
+       "Steganography",
+       "NTFS data streams",
+       "slack space"
+      ]
+     },
+     {
+      "t": "SAM vs LSASS vs cPasswords vs Kerberoasting",
+      "k": [
+       "SAM",
+       "LSASS",
+       "cPasswords",
+       "Kerberoasting"
+      ]
+     }
+    ],
+    "9": [
+     {
+      "t": "Virus vs worm vs Trojan",
+      "k": [
+       "Virus",
+       "worm",
+       "Trojan"
+      ]
+     },
+     {
+      "t": "Polymorphic vs metamorphic vs stealth vs armored",
+      "k": [
+       "Polymorphic",
+       "metamorphic",
+       "stealth",
+       "armored"
+      ]
+     },
+     {
+      "t": "RAT vs backdoor Trojan vs command shell",
+      "k": [
+       "RAT",
+       "backdoor Trojan",
+       "command shell"
+      ]
+     },
+     {
+      "t": "Static vs dynamic analysis",
+      "k": [
+       "Static",
+       "dynamic analysis"
+      ]
+     },
+     {
+      "t": "Scanning vs integrity vs interception vs emulation vs heuristic",
+      "k": [
+       "Scanning",
+       "integrity",
+       "interception",
+       "emulation",
+       "heuristic"
+      ]
+     },
+     {
+      "t": "Payload vs malicious code vs exploit vs injector",
+      "k": [
+       "Payload",
+       "malicious code",
+       "exploit",
+       "injector"
+      ]
+     },
+     {
+      "t": "CFAA vs Patriot Act vs CAN-SPAM",
+      "k": [
+       "CFAA",
+       "Patriot Act",
+       "CAN-SPAM"
+      ]
+     },
+     {
+      "t": "Spyware vs adware vs scareware vs ransomware",
+      "k": [
+       "Spyware",
+       "adware",
+       "scareware",
+       "ransomware"
+      ]
+     }
+    ],
+    "10": [
+     {
+      "t": "MAC spoofing vs flooding vs ARP poisoning vs port mirroring",
+      "k": [
+       "MAC spoofing",
+       "flooding",
+       "ARP poisoning",
+       "port mirroring"
+      ]
+     },
+     {
+      "t": "Passive vs active sniffing/hijacking",
+      "k": [
+       "Passive",
+       "active sniffing/hijacking"
+      ]
+     },
+     {
+      "t": "Hijacking vs spoofing vs fixation",
+      "k": [
+       "Hijacking",
+       "spoofing",
+       "fixation"
+      ]
+     },
+     {
+      "t": "Network-level vs application-level hijacking",
+      "k": [
+       "Network-level",
+       "application-level hijacking"
+      ]
+     },
+     {
+      "t": "IKE vs AH vs ESP",
+      "k": [
+       "IKE",
+       "AH",
+       "ESP"
+      ]
+     },
+     {
+      "t": "Smurf vs Fraggle vs ping flood vs land vs SYN flood vs ping of death vs teardrop",
+      "k": [
+       "Smurf",
+       "Fraggle",
+       "ping flood",
+       "land",
+       "SYN flood",
+       "ping of death",
+       "teardrop"
+      ]
+     },
+     {
+      "t": "Prevention vs protection vs response",
+      "k": [
+       "Prevention",
+       "protection",
+       "response"
+      ]
+     }
+    ],
+    "11": [
+     {
+      "t": "NIDS vs HIDS",
+      "k": [
+       "NIDS",
+       "HIDS"
+      ]
+     },
+     {
+      "t": "Signature vs anomaly vs protocol detection",
+      "k": [
+       "Signature",
+       "anomaly",
+       "protocol detection"
+      ]
+     },
+     {
+      "t": "Packet filter vs stateful vs application gateway",
+      "k": [
+       "Packet filter",
+       "stateful",
+       "application gateway"
+      ]
+     },
+     {
+      "t": "DMZ vs bastion host vs screened subnet vs multihomed",
+      "k": [
+       "DMZ",
+       "bastion host",
+       "screened subnet",
+       "multihomed"
+      ]
+     },
+     {
+      "t": "HTTP vs ICMP vs ACK tunneling",
+      "k": [
+       "HTTP",
+       "ICMP",
+       "ACK tunneling"
+      ]
+     },
+     {
+      "t": "Low vs medium vs high interaction honeypot",
+      "k": [
+       "Low",
+       "medium",
+       "high interaction honeypot"
+      ]
+     },
+     {
+      "t": "IDS vs IPS",
+      "k": [
+       "IDS",
+       "IPS"
+      ]
+     }
+    ],
+    "12": [
+     {
+      "t": "12.1 vs 12.2 vs 12.3",
+      "k": [
+       "12.1",
+       "12.2",
+       "12.3"
+      ]
+     },
+     {
+      "t": "HEAD vs TRACE vs CONNECT vs POST",
+      "k": [
+       "HEAD",
+       "TRACE",
+       "CONNECT",
+       "POST"
+      ]
+     },
+     {
+      "t": "Directory traversal vs cross-site scripting",
+      "k": [
+       "Directory traversal",
+       "cross-site scripting"
+      ]
+     },
+     {
+      "t": "Patch vs update",
+      "k": [
+       "Patch",
+       "update"
+      ]
+     },
+     {
+      "t": "Upload bombing vs poison null byte",
+      "k": [
+       "Upload bombing",
+       "poison null byte"
+      ]
+     },
+     {
+      "t": "Stored vs reflected XSS",
+      "k": [
+       "Stored",
+       "reflected XSS"
+      ]
+     },
+     {
+      "t": "Authentication vs authorization",
+      "k": [
+       "Authentication",
+       "authorization"
+      ]
+     },
+     {
+      "t": "Code injection vs command injection",
+      "k": [
+       "Code injection",
+       "command injection"
+      ]
+     },
+     {
+      "t": "Connection string injection vs CSPP vs hash stealing vs pool DoS",
+      "k": [
+       "Connection string injection",
+       "CSPP",
+       "hash stealing",
+       "pool DoS"
+      ]
+     },
+     {
+      "t": "In-band vs blind SQL injection",
+      "k": [
+       "In-band",
+       "blind SQL injection"
+      ]
+     }
+    ],
+    "13": [
+     {
+      "t": "WEP vs WPA vs WPA2",
+      "k": [
+       "WEP",
+       "WPA",
+       "WPA2"
+      ]
+     },
+     {
+      "t": "WPA2 Personal vs WPA2 Enterprise",
+      "k": [
+       "WPA2 Personal",
+       "WPA2 Enterprise"
+      ]
+     },
+     {
+      "t": "LEAP vs PEAP",
+      "k": [
+       "LEAP",
+       "PEAP"
+      ]
+     },
+     {
+      "t": "Passive vs active footprinting",
+      "k": [
+       "Passive",
+       "active footprinting"
+      ]
+     },
+     {
+      "t": "Rogue AP vs evil twin vs client mis-association",
+      "k": [
+       "Rogue AP",
+       "evil twin",
+       "client mis-association"
+      ]
+     },
+     {
+      "t": "hciconfig vs hcitool scan vs hcitool inq vs sdptool vs l2ping",
+      "k": [
+       "hciconfig",
+       "hcitool scan",
+       "hcitool inq",
+       "sdptool",
+       "l2ping"
+      ]
+     },
+     {
+      "t": "Rooting vs jailbreaking",
+      "k": [
+       "Rooting",
+       "jailbreaking"
+      ]
+     }
+    ],
+    "14": [
+     {
+      "t": "Public vs private vs community vs hybrid cloud",
+      "k": [
+       "Public",
+       "private",
+       "community",
+       "hybrid cloud"
+      ]
+     },
+     {
+      "t": "IaaS vs PaaS vs SaaS",
+      "k": [
+       "IaaS",
+       "PaaS",
+       "SaaS"
+      ]
+     },
+     {
+      "t": "Elasticity vs measured service vs resource pooling vs ODC",
+      "k": [
+       "Elasticity",
+       "measured service",
+       "resource pooling",
+       "ODC"
+      ]
+     },
+     {
+      "t": "Deterrent vs preventive vs detective vs corrective",
+      "k": [
+       "Deterrent",
+       "preventive",
+       "detective",
+       "corrective"
+      ]
+     },
+     {
+      "t": "DNS poisoning vs cybersquatting vs domain hijacking vs domain snipping",
+      "k": [
+       "DNS poisoning",
+       "cybersquatting",
+       "domain hijacking",
+       "domain snipping"
+      ]
+     },
+     {
+      "t": "Session riding vs XSS session hijacking vs service hijacking",
+      "k": [
+       "Session riding",
+       "XSS session hijacking",
+       "service hijacking"
+      ]
+     },
+     {
+      "t": "NFC vs RFID",
+      "k": [
+       "NFC",
+       "RFID"
+      ]
+     },
+     {
+      "t": "Device-to-device vs device-to-cloud vs device-to-gateway vs back-end sharing",
+      "k": [
+       "Device-to-device",
+       "device-to-cloud",
+       "device-to-gateway",
+       "back-end sharing"
+      ]
+     },
+     {
+      "t": "Injection vs XSS vs XXE vs unsecure deserialization",
+      "k": [
+       "Injection",
+       "XSS",
+       "XXE",
+       "unsecure deserialization"
+      ]
+     },
+     {
+      "t": "Information gathering vs vulnerability scanning",
+      "k": [
+       "Information gathering",
+       "vulnerability scanning"
+      ]
+     }
+    ],
+    "15": [
+     {
+      "t": "Symmetric vs asymmetric encryption",
+      "k": [
+       "Symmetric",
+       "asymmetric encryption"
+      ]
+     },
+     {
+      "t": "Block cipher vs stream cipher",
+      "k": [
+       "Block cipher",
+       "stream cipher"
+      ]
+     },
+     {
+      "t": "DES vs 3DES vs AES",
+      "k": [
+       "DES",
+       "3DES",
+       "AES"
+      ]
+     },
+     {
+      "t": "Steganography vs encryption",
+      "k": [
+       "Steganography",
+       "encryption"
+      ]
+     },
+     {
+      "t": "Plain text vs clear text vs ciphertext",
+      "k": [
+       "Plain text",
+       "clear text",
+       "ciphertext"
+      ]
+     },
+     {
+      "t": "CA vs RA vs VA",
+      "k": [
+       "CA",
+       "RA",
+       "VA"
+      ]
+     },
+     {
+      "t": "SSL vs TLS vs OpenSSL",
+      "k": [
+       "SSL",
+       "TLS",
+       "OpenSSL"
+      ]
+     },
+     {
+      "t": "BitLocker vs EFS vs VeraCrypt",
+      "k": [
+       "BitLocker",
+       "EFS",
+       "VeraCrypt"
+      ]
+     },
+     {
+      "t": "Known vs chosen plain text vs chosen ciphertext",
+      "k": [
+       "Known",
+       "chosen plain text",
+       "chosen ciphertext"
+      ]
+     }
+    ]
+   }
+  },
+  "reds": {
+   "verified": true,
+   "chapters": {
+    "7": [
+     {
+      "t": "The three basic scanning steps",
+      "k": [
+       "Find the live nodes",
+       "List every open port and service",
+       "Test each open port for known vulnerabilities"
+      ]
+     },
+     {
+      "t": "The vulnerability management life cycle",
+      "k": [
+       "Baseline creation",
+       "Vulnerability assessment",
+       "Risk assessment",
+       "Remediation",
+       "Verification",
+       "Monitoring"
+      ]
+     }
+    ],
+    "9": [
+     {
+      "t": "The life of a virus",
+      "k": [
+       "Design",
+       "Replication",
+       "Launch",
+       "Detection",
+       "Incorporation",
+       "Execution"
+      ]
+     },
+     {
+      "t": "Building a Trojan",
+      "k": [
+       "Server: create it (the hidden malware)",
+       "Dropper: create it (it delivers the server)",
+       "Wrapper: wrap them in a genuine-looking application"
+      ]
+     },
+     {
+      "t": "The three malware removal steps",
+      "k": [
+       "Isolate the system from the network",
+       "Update the anti-malware",
+       "Sanitize the system"
+      ]
+     },
+     {
+      "t": "The 12-step malware pen test",
+      "k": [
+       "Open ports",
+       "Running processes",
+       "Registry entries",
+       "Windows services",
+       "Startup programs",
+       "Event log",
+       "Installed programs",
+       "Files and folders",
+       "Device drivers",
+       "Network and DNS",
+       "API calls",
+       "Anti-malware scans"
+      ]
+     },
+     {
+      "t": "Dynamic malware analysis",
+      "k": [
+       "Baseline: create a system snapshot before",
+       "Run the malware on the sheep dip computer",
+       "Snapshot: take one after",
+       "Compare before and after"
+      ]
+     }
+    ],
+    "10": [
+     {
+      "t": "The five-step session hijack",
+      "k": [
+       "Sniff",
+       "Monitor",
+       "Desynchronize",
+       "Predict the session ID",
+       "Inject commands"
+      ]
+     },
+     {
+      "t": "The four-step TCP/IP hijack",
+      "k": [
+       "Sniff",
+       "Predict the sequence numbers",
+       "DoS or manipulate the client",
+       "Inject packets as the client"
+      ]
+     },
+     {
+      "t": "The DoS preparation phases",
+      "k": [
+       "Prevention",
+       "Protection",
+       "Response"
+      ]
+     }
+    ],
+    "11": [
+     {
+      "t": "Signature-based IDS testing",
+      "k": [
+       "Scope: identify the IDS scope and its weak spots",
+       "Social engineering: look for ways in or information",
+       "Research the IDS signatures",
+       "New threats: check whether the IDS is updated for them",
+       "Threshold: find the signature variance threshold"
+      ]
+     },
+     {
+      "t": "Firewall penetration testing",
+      "k": [
+       "Evaluate the security policies",
+       "Threat models: create them",
+       "Risk assessment: conduct one",
+       "Footprint the firewall (port scan and banners)",
+       "Firewalk it (traceroute with TTL values)"
+      ]
+     }
+    ],
+    "14": [
+     {
+      "t": "The five IoT architecture layers",
+      "k": [
+       "Edge technology",
+       "Access gateway",
+       "Internet",
+       "Middleware",
+       "Application"
+      ]
+     },
+     {
+      "t": "The IoT hacking methodology",
+      "k": [
+       "Information gathering",
+       "Vulnerability scanning",
+       "Launch attacks",
+       "Gain remote access",
+       "Maintain access"
+      ]
+     },
+     {
+      "t": "The seven cloud security control layers",
+      "k": [
+       "Application",
+       "Information",
+       "Management",
+       "Network",
+       "Trusted computing",
+       "Computation and storage",
+       "Physical"
+      ]
+     }
+    ],
+    "15": [
+     {
+      "t": "The hybrid cryptography steps",
+      "k": [
+       "Encrypt the message with a symmetric session key",
+       "Encrypt the session key with the recipient's public key",
+       "Send the encrypted session key and the ciphertext",
+       "Decrypt the session key with the recipient's private key",
+       "Decrypt the ciphertext with the session key"
+      ]
+     },
+     {
+      "t": "How a digital certificate is obtained",
+      "k": [
+       "The subject applies to an RA for a certificate",
+       "The RA verifies the identity and asks the CA to issue it",
+       "The CA issues the certificate and sends updates to the VA"
+      ]
+     }
+    ],
+    "13": [
+     {
+      "t": "Connecting with a pre-shared encryption key",
+      "k": [
+       "The client sends an authentication request to the access point",
+       "The access point replies with a challenge text",
+       "The client encrypts the challenge text with its pre-shared key and sends it back",
+       "The access point decrypts the text with its pre-shared key",
+       "If the text matches, access is granted"
+      ]
+     },
+     {
+      "t": "EAP with a RADIUS server",
+      "k": [
+       "The client requests a connection through an access point",
+       "The access point requests the user's identity and sends it to the RADIUS server",
+       "The RADIUS server asks the access point for proof of identity",
+       "The access point takes the information from the user and passes it to the server"
+      ]
+     },
+     {
+      "t": "General steps for wireless penetration testing",
+      "k": [
+       "Discover and document the devices on the wireless networks",
+       "Perform common Wi-Fi attacks and check the encryptions",
+       "Conduct specific tests to break the encryption of each type found",
+       "Detect unencrypted data transmission",
+       "Ensure no damage was caused",
+       "Document all results and generate a report"
+      ]
+     },
+     {
+      "t": "Mobile device penetration testing processes",
+      "k": [
+       "Footprinting",
+       "Scanning",
+       "Exploitation",
+       "Inspect mobile data"
+      ]
+     }
+    ],
+    "12": [
+     {
+      "t": "The web server hacking methodology",
+      "k": [
+       "Information gathering",
+       "Footprinting",
+       "Enumeration",
+       "Mirroring",
+       "Vulnerability scanning",
+       "Session hijacking",
+       "Hacking web passwords"
+      ]
+     },
+     {
+      "t": "The web server penetration test",
+      "k": [
+       "Identify the target",
+       "Fingerprint the server",
+       "Crawl the website",
+       "Enumerate web directories",
+       "Directory traversal",
+       "Man-in-the-middle",
+       "Web application penetration test",
+       "Examine the web server logs",
+       "Use exploit frameworks"
+      ]
+     },
+     {
+      "t": "The web application hacking methodology",
+      "k": [
+       "Footprint the web infrastructure",
+       "Attack web servers",
+       "Analyze web applications",
+       "Attack authentication",
+       "Attack authorization",
+       "Attack session management",
+       "Injection attacks",
+       "Application logic flaws",
+       "Database connectivity",
+       "Attack the web client"
+      ]
+     },
+     {
+      "t": "The web application penetration test phases",
+      "k": [
+       "Information gathering",
+       "Configuration management testing",
+       "Authentication testing",
+       "Session management testing",
+       "Denial-of-service testing",
+       "Data validation testing",
+       "Authorization testing",
+       "Documentation"
+      ]
+     },
+     {
+      "t": "The SQL injection methodology",
+      "k": [
+       "Information gathering",
+       "Test for vulnerabilities",
+       "Launch an SQL attack",
+       "Advanced SQL injection"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "chapterNames": {
+  "7": "Analyze Vulnerabilities",
+  "8": "System Hacking",
+  "9": "Malware",
+  "10": "Sniffers, Hijacking & DoS",
+  "11": "IDS, Firewalls & Honeypots",
+  "12": "Web Servers, Web Apps & SQL Injection",
+  "13": "Wi-Fi, Bluetooth & Mobile Devices",
+  "14": "Cloud Computing & IoT",
+  "15": "Cryptography"
+ }
+}
